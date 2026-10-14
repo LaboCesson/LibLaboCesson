@@ -63,6 +63,31 @@ Au pire, la prochaine compilation sera plus longue.
 
 \todo
 
+https://docs.sunfounder.com/projects/esp32-starter-kit/fr/latest/faq/install_driver.html
+
+
+Télécharger le fichier https://www.silabs.com/documents/public/software/CP210x_Universal_Windows_Driver.zip
+
+Creer sur le bureau un répertoire TMP
+Extraire le contenu du fichier CP210x_Universal_Windows_Driver.zip dans le répertoire TMP
+Clic droit sur le fichier silabser.inf et sélectionner installer
+
+Ouvrir le Device Manager
+Développer la section Ports (COM & LPT)
+
+
+https://forum.arduino.cc/t/esp32-non-reconnu/896746/2
+
+
+-> identifier le composant d'interface USB sur la carte pour choisir le bon driver
+
+S'il s'agit d'un WCH340 , le driver se trouve ici sur le site de son fabricant :
+http://www.wch-ic.com/downloads/CH341SER_EXE.html
+
+S'il s'agit d'un CP2102 ou CP2104 idem :
+https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
+
+
 <!--==========================================================================================-->
 
 \page DOXYGEN Utilisation de doxygen
@@ -150,6 +175,32 @@ Plus d'information sur le site suivant :
 Il est donc nécessaire de connaitre le nombre de canaux PWM utilisé au total <BR>
 Par exemple la librairie \ref LibMoteur utilise jusqu'à 2 canaux PWM
 
+
+<!--==========================================================================================-->
+
+\page ESP32_TOOL Gestion des puces ESP32
+
+L'utilitaire esptool permet de connaitre le modèle d'ESP32
+
+# Installation de l'utilitaire esptool
+
+L'utilitaire esptool.py nécessite l'installation de python 3 (version 3.10)
+
+Taper la commande 
+
+pip install esptool
+
+# Utilisation de l'utilitaire esptool
+
+esptool --port COM14 flash-id
+
+COM14 est un exemple
+
+https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html#global-installation
+
+https://www.veonum.com/ecosysteme-esp32-guide-developpeurs-iot/
+
+
 <!--==========================================================================================-->
 
 \page USE_LIBRARY Utilisation de la librairie LibLaboCesson
@@ -192,6 +243,37 @@ TODO
 <!--==========================================================================================-->
 
 \page GIT Utilisation de GIT
+
+# Installation de GIT sur Windows
+
+La documentation est https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Installation-de-Git
+
+Le logiciel à télécharger est https://git-scm.com/install/windows
+
+https://github.com/git-for-windows/git/releases/download/v2.54.0.windows.1/Git-2.54.0-64-bit.exe
+
+Conserver les paramètres par défaut
+
+Créer un racourci sur le bureau vers l'emplacement "C:\Program Files\Git\git-bash.exe"
+Cela va créer un terminal qui permettra de travailler avec Git
+
+Editer le racourci et mettre dans "Demarrer dans", le répertoire par défaut ou ouvrir le terminal par défaut
+Typiquement C:\Users\<user>\Documents\Arduino\Libraries\LibLaboCesson
+Remplacer <user> par votre user sur le PC
+
+Editer le raccourci et mettre dans Général un nom permettant d'identifier le terminal
+Par exemple "LibLaboCesson"
+
+Il est possible de créer plusieurs raccourci pour pointer vers des projets différents
+
+Editer le fichier C:\Users\<user>\/gitconfig
+Et y mettre vos informations personnelles:
+[user]
+	email = MyMail@mail.com
+	name = MyName
+Cela permet de savoir qui a fait des modifications dans le code
+
+
 
 Créer un repository sur GitHub (Par exemple "MyProject")
 

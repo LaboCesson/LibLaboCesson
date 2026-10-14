@@ -99,7 +99,18 @@ $(function(){initNavTree('_g_i_t.html',''); initResizable(true); });
   <div class="headertitle"><div class="title">Utilisation de GIT</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Créer un repository sur GitHub (Par exemple "MyProject")</p>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md7"></a>
+Installation de GIT sur Windows</h1>
+<p>La documentation est <a href="https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Installation-de-Git">https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Installation-de-Git</a></p>
+<p>Le logiciel à télécharger est <a href="https://git-scm.com/install/windows">https://git-scm.com/install/windows</a></p>
+<p><a href="https://github.com/git-for-windows/git/releases/download/v2.54.0.windows.1/Git-2.54.0-64-bit.exe">https://github.com/git-for-windows/git/releases/download/v2.54.0.windows.1/Git-2.54.0-64-bit.exe</a></p>
+<p>Conserver les paramètres par défaut</p>
+<p>Créer un racourci sur le bureau vers l'emplacement "C:\Program Files\Git\git-bash.exe" Cela va créer un terminal qui permettra de travailler avec Git</p>
+<p>Editer le racourci et mettre dans "Demarrer dans", le répertoire par défaut ou ouvrir le terminal par défaut Typiquement C:\Users&lt;user&gt;\Documents\Arduino\Libraries\LibLaboCesson Remplacer &lt;user&gt; par votre user sur le PC</p>
+<p>Editer le raccourci et mettre dans Général un nom permettant d'identifier le terminal Par exemple "LibLaboCesson"</p>
+<p>Il est possible de créer plusieurs raccourci pour pointer vers des projets différents</p>
+<p>Editer le fichier C:\Users&lt;user&gt;\/gitconfig Et y mettre vos informations personnelles: [user] email = <a href="#" onclick="location.href='mai'+'lto:'+'MyM'+'ai'+'l@m'+'ai'+'l.c'+'om'; return false;">MyMai<span class="obfuscator">.nosp@m.</span>l@ma<span class="obfuscator">.nosp@m.</span>il.co<span class="obfuscator">.nosp@m.</span>m</a> name = MyName Cela permet de savoir qui a fait des modifications dans le code</p>
+<p>Créer un repository sur GitHub (Par exemple "MyProject")</p>
 <div class="fragment"><div class="line">echo <span class="stringliteral">&quot;# MyProject&quot;</span> &gt;&gt; README.md</div>
 <div class="line">git init</div>
 <div class="line">git add README.md</div>

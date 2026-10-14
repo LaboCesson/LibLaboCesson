@@ -18,7 +18,8 @@
 /// \class LibCan2515
 /// \brief La librairie LibCan2515 permet de gérer un bus CAN en émission et en réception
 /// \details Librairies requises :
-/// \details  - **Seeed_Arduino_CAN** par seeed studio
+/// \details  - **CAN_BUS_Shield** par seeed studio
+/// \details La librairie LibColor de LibLaboCesson est nécessaire
 
 class LibCan2515
 {

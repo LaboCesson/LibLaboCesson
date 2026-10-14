@@ -47,9 +47,11 @@ typedef enum {
 /// \class LibPami2025
 /// \brief Librairies de gestion des PAMI basiques de l'année 2026
 /// \details Librairies requises :
-/// \details    MPU6050   : https://github.com/electroniccats/mpu6050
-/// \details    Servo     : Librairie Esp32servo par Kevin Harrington
-/// \details    RadioHead : https://www.airspayce.com/mikem/arduino/RadioHead
+/// \details    MPU6050   : **MPU6050** par ElectronicCats
+/// \details    Servo     : **Esp32servo** par Kevin Harrington
+/// \details    RadioHead : **RadioHead** par Mike McCauley
+/// \details    TCS34725  : **Adafruit TCS34725** par Adafruit
+/// \details    I2C       : **Adafruit BusIO** par Adafruit
 /// \details    Wire
 
 #define PAMI_GPIO_CHAPEAU            PAMI_GPIO_1

@@ -130,8 +130,10 @@ Public Member Functions</h2></td></tr>
 <li><a href="https://dl.keyhanelc.com/B6/A307.pdf">HowTo 1 </a></li>
 <li><a href="https://content.instructables.com/FUT/M44H/KYR9VTKC/FUTM44HKYR9VTKC.pdf">HowTo 2 </a></li>
 </ul>
-<p>La librairie à utiliser est la librairie <a href="https://www.airspayce.com/mikem/arduino/RadioHead/RadioHead-1.142.zip"><b>RadioHead</b></a><br  />
- La documentation sur la librairie est disponible <a href="https://www.airspayce.com/mikem/arduino/RadioHead/index.html" target="_blank" rel="noopener"><b>ICI</b></a> </p><dl class="section attention"><dt>Attention</dt><dd>Il est nécessaire de modifier le fichier ** C:\Users\&lt;username&gt;\Documents\Arduino\Libraries\RadioHead\RH_ASK.cpp** et décommenter la ligne <div class="fragment"><div class="line"><span class="preprocessor">#define RH_ASK_ARDUINO_USE_TIMER2</span></div>
+<p>La librairie à utiliser est la librairie <b>RadioHead</b> par Mike McCauley details La documentation sur la librairie est disponible <a href="https://www.airspayce.com/mikem/arduino/RadioHead/index.html" target="_blank" rel="noopener"><b>ICI</b></a> </p><dl class="section attention"><dt>Attention</dt><dd>Il est nécessaire de modifier le fichier ** C:\Users\&lt;username&gt;\Documents\Arduino\Libraries\RadioHead\RH_ASK.cpp** Il faut remplacer le code <div class="fragment"><div class="line"><span class="comment">// #define RH_ASK_ARDUINO_USE_TIMER2</span></div>
+</div><!-- fragment --> par le code et décommenter la ligne <div class="fragment"><div class="line"><span class="preprocessor">#ifdef AVR</span></div>
+<div class="line"><span class="preprocessor">    #define RH_ASK_ARDUINO_USE_TIMER2</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
 </div><!-- fragment --> pour éviter les incompatibilité avec la librairie 'servo' </dd></dl>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5954f74a686a0dd14f7558f0005c8ac4" name="a5954f74a686a0dd14f7558f0005c8ac4"></a>

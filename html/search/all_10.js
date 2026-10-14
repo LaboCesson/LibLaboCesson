@@ -53,5 +53,6 @@ var searchData=
   ['startdistancedroite_50',['startDistanceDroite',['../class_lib_distance.html#a87fd3c9b5ab684f7c06e20e061222d48',1,'LibDistance']]],
   ['startdistancegauche_51',['startDistanceGauche',['../class_lib_distance.html#afe94b95075b84c41b663e81cd4daaed1',1,'LibDistance']]],
   ['stop_52',['STOP',['../_lib_moteur_omni_8h.html#a86b7f64114fce4a3ec75c42b4c695b81a679ee5320d66c8322e310daeb2ee99b8',1,'LibMoteurOmni.h']]],
-  ['stop_53',['stop',['../class_lib433_mhz.html#a57ee985437319d367852901036b596d0',1,'Lib433Mhz::stop()'],['../class_lib_chrono.html#ae3de2835b956b3aa1a86f2a4784bb2ab',1,'LibChrono::stop()'],['../class_lib_moteur_omni.html#adf2f36a707a8e0d71ac13c8933774808',1,'LibMoteurOmni::stop()']]]
+  ['stop_53',['stop',['../class_lib433_mhz.html#a57ee985437319d367852901036b596d0',1,'Lib433Mhz::stop()'],['../class_lib_chrono.html#ae3de2835b956b3aa1a86f2a4784bb2ab',1,'LibChrono::stop()'],['../class_lib_moteur_omni.html#adf2f36a707a8e0d71ac13c8933774808',1,'LibMoteurOmni::stop()']]],
+  ['sur_20windows_54',['Installation de GIT sur Windows',['../_g_i_t.html#autotoc_md7',1,'']]]
 ];

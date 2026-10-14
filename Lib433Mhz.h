@@ -25,16 +25,22 @@ typedef enum {
 /// * <a href="http://www.eeant.com/datasheet/et-rxb-12.pdf"> Documentation du Récepteur RXB-12 0 </a>
 /// * <a href="https://dl.keyhanelc.com/B6/A307.pdf"> HowTo 1 </a>
 /// * <a href="https://content.instructables.com/FUT/M44H/KYR9VTKC/FUTM44HKYR9VTKC.pdf"> HowTo 2 </a>
-/// \details La librairie à utiliser est la librairie
-/// <a href="https://www.airspayce.com/mikem/arduino/RadioHead/RadioHead-1.142.zip">**RadioHead**</a><BR>
-/// La documentation sur la librairie est disponible
+/// \details La librairie à utiliser est la librairie **RadioHead** par Mike McCauley 
+/// details La documentation sur la librairie est disponible
 ///  <a href="https://www.airspayce.com/mikem/arduino/RadioHead/index.html" target="_blank" rel="noopener">**ICI**</a>
 /// \attention
 /// Il est nécessaire de modifier le fichier 
 ///** C:\\Users\\\<username\>\\Documents\\Arduino\\Libraries\\RadioHead\\RH_ASK.cpp**
+/// Il faut remplacer le code
+/// ```
+/// // #define RH_ASK_ARDUINO_USE_TIMER2
+/// ```
+/// par le code 
 /// et décommenter la ligne
 /// ```
-/// #define RH_ASK_ARDUINO_USE_TIMER2
+/// #ifdef AVR
+///     #define RH_ASK_ARDUINO_USE_TIMER2
+/// #endif
 /// ```
 /// pour éviter les incompatibilité avec la librairie 'servo'
 class Lib433Mhz

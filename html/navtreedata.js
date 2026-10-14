@@ -33,21 +33,27 @@ var NAVTREE =
       [ "Code spécifique à l'ESP32", "_e_s_p32__s_p_e_c_i_f_i_c.html#autotoc_md3", null ],
       [ "Mise en oeuvre d'une sortie PWM", "_e_s_p32__s_p_e_c_i_f_i_c.html#autotoc_md4", null ]
     ] ],
+    [ "Gestion des puces ESP32", "_e_s_p32__t_o_o_l.html", [
+      [ "Installation de l'utilitaire esptool", "_e_s_p32__t_o_o_l.html#autotoc_md5", null ],
+      [ "Utilisation de l'utilitaire esptool", "_e_s_p32__t_o_o_l.html#autotoc_md6", null ]
+    ] ],
     [ "Utilisation de la librairie LibLaboCesson", "_u_s_e__l_i_b_r_a_r_y.html", null ],
-    [ "Utilisation de GIT", "_g_i_t.html", null ],
+    [ "Utilisation de GIT", "_g_i_t.html", [
+      [ "Installation de GIT sur Windows", "_g_i_t.html#autotoc_md7", null ]
+    ] ],
     [ "Le BUS CAN", "_b_u_s_c_a_n.html", [
-      [ "Introduction", "_b_u_s_c_a_n.html#autotoc_md5", [
-        [ "Description du bus CAN", "_b_u_s_c_a_n.html#autotoc_md6", null ],
-        [ "Implémentation matérielle", "_b_u_s_c_a_n.html#autotoc_md7", null ]
+      [ "Introduction", "_b_u_s_c_a_n.html#autotoc_md8", [
+        [ "Description du bus CAN", "_b_u_s_c_a_n.html#autotoc_md9", null ],
+        [ "Implémentation matérielle", "_b_u_s_c_a_n.html#autotoc_md10", null ]
       ] ],
-      [ "Description du protocole", "_b_u_s_c_a_n.html#autotoc_md8", [
-        [ "Format général", "_b_u_s_c_a_n.html#autotoc_md9", null ],
-        [ "Description des commandes", "_b_u_s_c_a_n.html#autotoc_md10", null ]
+      [ "Description du protocole", "_b_u_s_c_a_n.html#autotoc_md11", [
+        [ "Format général", "_b_u_s_c_a_n.html#autotoc_md12", null ],
+        [ "Description des commandes", "_b_u_s_c_a_n.html#autotoc_md13", null ]
       ] ],
-      [ "Implémentation logicielle", "_b_u_s_c_a_n.html#autotoc_md11", [
-        [ "Organisation des classes", "_b_u_s_c_a_n.html#autotoc_md12", null ],
-        [ "Mise en oeuvre de la classe LibCanProtSend", "_b_u_s_c_a_n.html#autotoc_md13", null ],
-        [ "Mise en oeuvre de la classe LibCanProtRecv", "_b_u_s_c_a_n.html#autotoc_md14", null ]
+      [ "Implémentation logicielle", "_b_u_s_c_a_n.html#autotoc_md14", [
+        [ "Organisation des classes", "_b_u_s_c_a_n.html#autotoc_md15", null ],
+        [ "Mise en oeuvre de la classe LibCanProtSend", "_b_u_s_c_a_n.html#autotoc_md16", null ],
+        [ "Mise en oeuvre de la classe LibCanProtRecv", "_b_u_s_c_a_n.html#autotoc_md17", null ]
       ] ]
     ] ],
     [ "Todo List", "todo.html", null ],
@@ -76,8 +82,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_ascii_char_8h.html",
-"_lib_pami2026_8cpp.html#abde53ee80b33515e9967f531412e08d8",
-"class_lib_pami2026_ninja.html#a39a585b5e6d67f5c9bcea1958080e7af"
+"_lib_pami2026_8cpp.html#ab0a9eb9e204b0e0af3b9fa3ca04a790a",
+"class_lib_pami2026_ninja.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

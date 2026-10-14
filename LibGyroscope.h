@@ -24,10 +24,13 @@ typedef enum {
 
 /// \class LibGyroscope
 /// \brief Gestion d'un gyroscope basée sur un MPU6050 
-/// \details
-/// <a href="https://www.gotronic.fr/pj-956.pdf"> MPU6050 documentation </a>
-/// <a href="https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf"> MPU6050 Register documentation </a>
-/// <a href="https://www.sciallastore.com/wp-content/uploads/2020/10/MPU-6050-Module.pdf"> MPU6050 Module documentation </a>
+/// \details Documentation :
+/// \details - <a href="https://www.gotronic.fr/pj-956.pdf"> MPU6050 documentation </a>
+/// \details - <a href="https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf"> MPU6050 Register documentation </a>
+/// \details - <a href="https://www.sciallastore.com/wp-content/uploads/2020/10/MPU-6050-Module.pdf"> MPU6050 Module documentation </a>
+/// \details La librairie suivante est nécessaire : **MPU6050** par ElectronicCats
+/// \details La librairie LibAff1637 de LibLaboCesson est nécessaire
+
 class LibGyroscope
 {
   public:

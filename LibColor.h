@@ -27,7 +27,11 @@ typedef enum {
 /// \brief Description de la librairie de gestion d'un détecteur de couleur TCS3472
 /// \details Le composant TCS3472 permet de détecter les couleurs
 /// \details Il permet de retourner les valeurs RGB et la temperature de la couleur
-/// \details Librairies requises : Adafruit_TCS34725
+/// \details Librairies requises :
+/// \details  - **Adafruit TCS34725** par Adafruit
+/// \details  - **Adafruit BusIO** par Adafruit
+/// \details La librairie LibMuxI2C de LibLaboCesson est nécessaire
+
 
 class LibTcs3472
 {

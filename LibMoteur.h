@@ -48,6 +48,9 @@ typedef enum {
 /// \brief Gestion de moteurs
 /// \details
 /// <a href="https://www.handsontec.com/dataspecs/L298N%2520Motor%2520Driver.pdf"> L298N Module documentation </a>
+/// \details La librairie suivante est nécessaire
+/// \details  - **ESP32Servo** par John K. Bennett
+/// \details La librairie LibDistance de LibLaboCesson est nécessaire
 /// \warning Cette librairie utilise deux canaux PWM
 class LibMoteur
 {

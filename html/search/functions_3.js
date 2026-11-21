@@ -2,7 +2,7 @@ var searchData=
 [
   ['digitalread_0',['digitalRead',['../class_lib_mcp23008.html#afc884827c49b26b2a47d4e46ad5e7b54',1,'LibMcp23008']]],
   ['digitalwrite_1',['digitalWrite',['../class_lib_mcp23008.html#a0a8bf3149079d37e15d41792b15a8f84',1,'LibMcp23008']]],
-  ['display_2',['display',['../class_lib_chrono.html#afb055308a697e8176f9c9d0f143a0513',1,'LibChrono::display()'],['../class_lib_gyroscope.html#a5f2c08c57e35248e1c473e0d8c1aca82',1,'LibGyroscope::display()']]],
+  ['display_2',['display',['../class_lib_chrono.html#afb055308a697e8176f9c9d0f143a0513',1,'LibChrono::display()'],['../class_lib_gyroscope.html#a5f2c08c57e35248e1c473e0d8c1aca82',1,'LibGyroscope::display()'],['../class_lib_lcd_driver.html#a52fed3d1233afe7c5a95f6608e03d3f4',1,'LibLcdDriver::display()']]],
   ['displayack_3',['displayAck',['../class_lib_can_prot_common.html#aed675970fa6e794834263c878d53ff48',1,'LibCanProtCommon']]],
   ['displaybuffer_4',['displayBuffer',['../class_lib_aff1637.html#ae61127eb3a08da91d2808a63bb61faa3',1,'LibAff1637']]],
   ['displayclear_5',['displayClear',['../class_lib_aff1637.html#ac19cc51d15dfd2f459514959b2385611',1,'LibAff1637']]],

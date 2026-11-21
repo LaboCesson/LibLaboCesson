@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['lastdetectiontime_0',['lastDetectionTime',['../structt___lib_distance__ctx.html#a5bffddbd3acfc3bde7be741024cd9be2',1,'t_LibDistance_ctx']]],
-  ['lastinterrupt_1',['lastInterrupt',['../structt___lib_distance__ctx.html#a1f6d99b438280e8142f2650f66e5f8dc',1,'t_LibDistance_ctx']]],
-  ['lastvitesse_2',['lastVitesse',['../structt___lib_distance__ctx.html#acc21dfa0e7058eae470c703e588380ee',1,'t_LibDistance_ctx']]],
-  ['launchingtime_3',['launchingTime',['../structt___lib_distance__ctx.html#ab361d9bf38e274395435a5c15d6e4373',1,'t_LibDistance_ctx']]],
-  ['leveldetector_4',['levelDetector',['../structt___lib_distance__ctx.html#a34818fefe9c3b9e01cdfd06cf1e5b266',1,'t_LibDistance_ctx']]]
+  ['jumper_0',['jumper',['../class_lib_pami2026_basic.html#a17479eed309d5df1816bdcbf59b0c589',1,'LibPami2026Basic::jumper'],['../class_lib_pami2026_ninja.html#a39a585b5e6d67f5c9bcea1958080e7af',1,'LibPami2026Ninja::jumper']]],
+  ['jumperspinlist_1',['jumpersPinList',['../_lib_pami2026_8cpp.html#a6f58aa5bf70391beffb74c2b4358ee47',1,'LibPami2026.cpp']]]
 ];

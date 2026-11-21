@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['nbdetection_0',['nbDetection',['../structt___lib_distance__ctx.html#a2dcd052fce18a543b01ef74fa5724716',1,'t_LibDistance_ctx']]],
-  ['nbgpiopinbasic_1',['nbGpioPinBasic',['../_lib_pami2026_8cpp.html#a5746a95035ec49891a9c434d2b0eafe6',1,'LibPami2026.cpp']]],
-  ['nbgpiopinninja_2',['nbGpioPinNinja',['../_lib_pami2026_8cpp.html#afc9d35e367dc446d631f9daf077e2410',1,'LibPami2026.cpp']]],
-  ['nbpoint_3',['nbPoint',['../structt___lib_distance__ctx.html#af78c85b1766a2b67ba0b44bd2aa97ec3',1,'t_LibDistance_ctx']]],
-  ['nbtime_4',['nbTime',['../structt___lib_distance__ctx.html#a6678282f9aaafb240c597dacacaa0dc1',1,'t_LibDistance_ctx']]]
+  ['moteur_0',['moteur',['../class_lib_pami2026_basic.html#a5cb3e389484d39ae9d4cb429bfaada9a',1,'LibPami2026Basic::moteur'],['../class_lib_pami2026_ninja.html#a41eb543b84914e290429a03a7fd3b07e',1,'LibPami2026Ninja::moteur'],['../class_lib_pami2026_ninja_omni.html#a900c76c5f4310026551f1f7513bed8aa',1,'LibPami2026NinjaOmni::moteur']]],
+  ['moteurarriere_1',['moteurArriere',['../class_lib_moteur_omni.html#a15ae6216916021a1aa732d90be43a55c',1,'LibMoteurOmni']]],
+  ['moteuravant_2',['moteurAvant',['../class_lib_moteur_omni.html#aa7db816dbbaccf7d0677d7c710f0595f',1,'LibMoteurOmni']]]
 ];

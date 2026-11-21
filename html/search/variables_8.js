@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['moteur_0',['moteur',['../class_lib_pami2025.html#a2b801ec4d6e89ba63c1d2ea592344092',1,'LibPami2025::moteur'],['../class_lib_pami2026_basic.html#a5cb3e389484d39ae9d4cb429bfaada9a',1,'LibPami2026Basic::moteur'],['../class_lib_pami2026_ninja.html#a41eb543b84914e290429a03a7fd3b07e',1,'LibPami2026Ninja::moteur'],['../class_lib_pami2026_ninja_omni.html#a900c76c5f4310026551f1f7513bed8aa',1,'LibPami2026NinjaOmni::moteur']]],
-  ['moteurarriere_1',['moteurArriere',['../class_lib_moteur_omni.html#a15ae6216916021a1aa732d90be43a55c',1,'LibMoteurOmni']]],
-  ['moteuravant_2',['moteurAvant',['../class_lib_moteur_omni.html#aa7db816dbbaccf7d0677d7c710f0595f',1,'LibMoteurOmni']]]
+  ['lastdetectiontime_0',['lastDetectionTime',['../structt___lib_distance__ctx.html#a5bffddbd3acfc3bde7be741024cd9be2',1,'t_LibDistance_ctx']]],
+  ['lastinterrupt_1',['lastInterrupt',['../structt___lib_distance__ctx.html#a1f6d99b438280e8142f2650f66e5f8dc',1,'t_LibDistance_ctx']]],
+  ['lastvitesse_2',['lastVitesse',['../structt___lib_distance__ctx.html#acc21dfa0e7058eae470c703e588380ee',1,'t_LibDistance_ctx']]],
+  ['launchingtime_3',['launchingTime',['../structt___lib_distance__ctx.html#ab361d9bf38e274395435a5c15d6e4373',1,'t_LibDistance_ctx']]],
+  ['leveldetector_4',['levelDetector',['../structt___lib_distance__ctx.html#a34818fefe9c3b9e01cdfd06cf1e5b266',1,'t_LibDistance_ctx']]]
 ];

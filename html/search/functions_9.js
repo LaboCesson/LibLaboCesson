@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['resetalarm_0',['resetAlarm',['../class_lib_chrono.html#a01ac1c70284ee95aebfa1cf66dc9b567',1,'LibChrono']]]
+  ['newline_0',['newLine',['../class_lib_lcd_monochrome.html#ab43c2740ccbcf9db430508b80ce4c2fc',1,'LibLcdMonochrome']]]
 ];

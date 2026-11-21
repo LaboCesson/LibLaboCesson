@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['debug_0',['debug',['../structt___lib_distance__ctx.html#a0a8e6ef33ced1d82b27a92f996e43c7c',1,'t_LibDistance_ctx']]],
-  ['detectiontime_1',['detectionTime',['../structt___lib_distance__ctx.html#a88f11cc85a2e535d59e49e61295eaa26',1,'t_LibDistance_ctx']]],
-  ['distance_2',['distance',['../class_lib_pami2026_ninja.html#a97a8b5e06fbd3644152dc8fb68ac5812',1,'LibPami2026Ninja']]],
-  ['dureeantirebond_3',['dureeAntirebond',['../structt___lib_distance__ctx.html#a488e497264c40d935c5f6e6a0871785e',1,'t_LibDistance_ctx']]]
+  ['chrono_0',['chrono',['../class_lib_pami2026_basic.html#a61a5f9e748b56647ff339213d3c59aba',1,'LibPami2026Basic::chrono'],['../class_lib_pami2026_ninja.html#ae7d4cb0a562fdf15aa95b486e3671db4',1,'LibPami2026Ninja::chrono'],['../class_lib_pami2026_ninja_omni.html#aafa3072a074b3354ced13bb6264c00ae',1,'LibPami2026NinjaOmni::chrono']]],
+  ['circonference_1',['circonference',['../structt___lib_distance__ctx.html#a9a87bb5bae5824f4e944aeea31d96e57',1,'t_LibDistance_ctx']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['update_0',['update',['../class_lib_gyroscope.html#a16abbc3bec312ce659bee0239a482456',1,'LibGyroscope']]]
+  ['resetalarm_0',['resetAlarm',['../class_lib_chrono.html#a01ac1c70284ee95aebfa1cf66dc9b567',1,'LibChrono']]]
 ];

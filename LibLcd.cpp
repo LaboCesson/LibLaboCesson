@@ -176,6 +176,7 @@ void LibLcdMonochrome::setLcdMode(t_lcdMode lcdMode) {
 void LibLcdMonochrome::clearDisplay() {
   mp_lcd->clearDisplay();
   setCursorText(1,1);
+  mp_lcd->display();
 }
 
 
@@ -271,7 +272,7 @@ void LibLcdMonochrome::setCursorText(unsigned short ligne, unsigned short colonn
   colonne = minMaxCursor( colonne, 1, getMaxColumnText()); 
   ligne   = minMaxCursor( ligne  , 1, getMaxLineText()); 
   m_curX = m_textSize*m_fontSizeX*(colonne-1);
-	m_curY = (m_textSize*m_fontSizeY*(ligne-1))+(m_baseline*m_textSize);
+  m_curY = (m_textSize*m_fontSizeY*(ligne-1))+(m_baseline*m_textSize);
 }
 
 

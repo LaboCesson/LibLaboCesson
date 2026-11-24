@@ -1,8 +1,8 @@
 #include "LibLcd.h"
 
-// #define LIBLCD_1306_32_128
+#define LIBLCD_1306_32_128
 // #define LIBLCD_1306_64_128
-#define LIBLCD_1309_64_128
+// #define LIBLCD_1309_64_128
 
 #ifdef LIBLCD_1306_32_128
 LibLcdMonochrome lcd(LIBLCD_1306,LIBLCD_32_128);

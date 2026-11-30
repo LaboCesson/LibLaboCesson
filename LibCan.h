@@ -95,7 +95,7 @@ class LibCanProtCommon
 {
   public:
 
-	void setDebug(bool debug) { m_debug = debug; }; ///< si true les messages de debug sont affichése les messages de debug sont affichés
+	void setDebug(bool debug) { m_debug = debug; }; ///< si true les messages de debug sont affichés
 
 	// \details Envoi le message présent dans le buffer
 	//void envoiMessage(void);
@@ -130,7 +130,8 @@ class LibCanProtCommon
 
 	void displayLcdControlInfo(
 	  unsigned char commande, ///< Commande de contrôle d'un LCD
-	  unsigned char val       ///< Valeur retournée (optionnel)
+	  unsigned char val1 = 0,   ///< Valeur retournée (optionnel)
+	  unsigned char val2 = 0    ///< Valeur retournée (optionnel)
 	);
 
 	void displayLcdDisplayInfo(
@@ -170,19 +171,6 @@ class LibCanProtSend
 	/// \details Permet de valider l'interface CAN et le gestion du protocole
 	/// \return Retourne true si le bus CAN est prêt et false sinon 
 	bool begin(	void );
-
-	/// \details Initie le début d'un message (MagicTag, Commande, Longueur)
-	/// \return  Retourne un pointeur vers le début utile du message
-	unsigned char* initMessageCommande(
-	  unsigned char cmd,      ///< Commande du message
-	  bool          purgeCmd, ///< si true : indique si un message précedent doit être purgé.
-	  unsigned char len = 0     ///< Longueur initiale du message
-	);
-
-	/// \details Permet d'ajouter une valeur à la longueur courrante du message
-	void addMessageCommandeLen(
-	  unsigned char nb      ///< Valeur à ajouter
-	) { m_bufferCan[2] += nb; }
 
 	/// \details Permet d'envoyer un message de test vers l'équipement distant
 	/// \return  Retourne true si le test est OK et false sinon
@@ -276,16 +264,10 @@ class LibCanProtSend
 	);
 
 	/// \details Permet d'afficher un message sur le LCD
-	void sendLcdDisplay(
+	bool sendLcdDisplay(
 	  char *        p_text,  ///< pointeur vers le texte à écrire
 	  unsigned char nbChar   ///< Nombre de caractère à afficher (0-5)
 	);
-
-	/// \details Permet de vider les messages reçus
-	/// \details A utiliser avant l'envoi d'une commande avec une réponse
-	/// pour s'assurer qu'une ancienne réponse après time_out serait prise en compte
-	/// \details A utiliser également à la fin du setup
-	void purgeMessageRecu(void);
 
 	/// \details Permet de valider l'affichage de message de debug
 	void setDebug(
@@ -303,6 +285,20 @@ class LibCanProtSend
 
 	//========== Routines de gestion des messages ========
 
+	/// \details Initie le début d'un message (MagicTag, Commande, Longueur)
+	/// \return  Retourne un pointeur vers le début utile du message
+	unsigned char* initMessageCommand(
+	  unsigned char cmd,     ///< Commande du message
+	  unsigned char len = 0  ///< Longueur initiale du message
+	);
+
+	/// \details Permet d'ajouter une valeur à la longueur courante du message
+	void addMessageCommandeLen(
+	  unsigned char nb      ///< Valeur à ajouter
+	) {
+	  m_bufferCan[2] += nb;
+	}
+
 	/// \details Envoi le message présent dans le buffer
 	void envoiMessage(void);
 
@@ -311,6 +307,12 @@ class LibCanProtSend
 	bool waitReponse(
 		unsigned char cmd  ///< Commande attendue
 	);
+
+	/// \details Permet de vider les messages reçus
+	/// \details A utiliser avant l'envoi d'une commande avec une réponse
+	/// pour s'assurer qu'une ancienne réponse après time_out serait prise en compte
+	/// \details A utiliser également à la fin du setup
+	void purgeMessageRecu(void);
 
   protected:
 };
@@ -386,12 +388,6 @@ class LibCanProtRecv
 	/// \return Retourne true si un message a été traité et false sinon
 	bool gestionMessage(void);
 
-	/// \details Permet de vider les messages reçus
-	/// \details A utiliser avant l'envoi d'une commande avec une réponse
-	/// pour s'assurer qu'une ancienne réponse après time_out serait prise en compte
-	/// \details A utiliser également à la fin du setup
-	void purgeMessageRecu(void);
-
 	/// \details Permet de valider l'affichage de message de debug
 	void setDebug(
 	  bool debug ///< si true les messages de debug sont affichés
@@ -428,14 +424,23 @@ class LibCanProtRecv
 	void lcdControl(void);
 	void lcdDisplay(void);
 
-	void returnAck(unsigned char cmd);
-	void returnGetPinDigital(unsigned char pin, unsigned char status);
-	void returnGetPinAnalog(unsigned char pin, unsigned short value);
-	void returnGetColor(unsigned char color);
-	//void returnLcdControl(unsigned char nbLigne, unsigned char nbcolonne);
-	//void returnLcdDisplay(unsigned char curLigne, unsigned char curColonne);
+	void replyAck(unsigned char cmd);
 
 	//========== Routines de gestion des messages ========
+
+	/// \details Initie le début d'un message (MagicTag, Réponse, Longueur)
+	/// \return  Retourne un pointeur vers le début utile du message
+	unsigned char* initMessageReply(
+	  unsigned char reply,   ///< Réponse
+	  unsigned char len = 0  ///< Longueur initiale dela réponse
+	);
+
+	/// \details Permet d'ajouter une valeur à la longueur courante du message
+	void addMessageReplyLen(
+	  unsigned char nb      ///< Valeur à ajouter
+	) {
+	  m_bufferCan[2] += nb;
+	}
 
 	/// \details Envoi le message présent dans le buffer
 	void envoiMessage(void);

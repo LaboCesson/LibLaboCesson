@@ -116,17 +116,8 @@ bool LibCanProtSend::begin(void) {
 }
 
 
-unsigned char * LibCanProtSend::initMessageCommande( unsigned char cmd, bool purgeCmd, unsigned char len ) {
-  if( purgeCmd == true ) purgeMessageRecu(); // Pour ne pas traiter un message précédent reçu avec retard
-  m_bufferCan[0] = CAN_MAGIC_TAG;
-  m_bufferCan[1] = cmd;
-  m_bufferCan[2] = len;
-  return &(m_bufferCan[3]);
-}
-
-
 bool LibCanProtSend::sendPing(void) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_PING_ACK, true, 0);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_PING_ACK, 0);
 
   envoiMessage();
   canProtCom.displayAck(BUS_CAN_PING_ACK);
@@ -135,7 +126,7 @@ bool LibCanProtSend::sendPing(void) {
 
 
 bool LibCanProtSend::sendSetPinDigital(unsigned char pin, unsigned char status) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_PIN_DIGITAL, true, 2);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_PIN_DIGITAL, 2);
 
   *p_buf++ = pin;
   *p_buf++ = status;
@@ -146,7 +137,7 @@ bool LibCanProtSend::sendSetPinDigital(unsigned char pin, unsigned char status) 
 
 
 bool LibCanProtSend::sendSetPinAnalog( unsigned char pin, unsigned short val ) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_PIN_ANALOGIQUE, true, 3);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_PIN_ANALOGIQUE, 3);
 
   *p_buf++ = pin;
   *p_buf++ = val >> 8;
@@ -158,7 +149,7 @@ bool LibCanProtSend::sendSetPinAnalog( unsigned char pin, unsigned short val ) {
 
 
 bool LibCanProtSend::sendSetMoteur1(char vitesseGauche, char vitesseDroite) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_MOTEUR_1, true, 2);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_MOTEUR_1, 2);
 
   *p_buf++ = vitesseGauche;
   *p_buf++ = vitesseDroite;
@@ -169,7 +160,7 @@ bool LibCanProtSend::sendSetMoteur1(char vitesseGauche, char vitesseDroite) {
 
 
 bool LibCanProtSend::sendSetMoteur2(char vitesseGauche, char vitesseDroite) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_MOTEUR_2, true, 2);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_MOTEUR_2, 2);
 
   *p_buf++ = vitesseGauche;
   *p_buf++ = vitesseDroite;
@@ -185,7 +176,7 @@ bool LibCanProtSend::sendDisplayString( char * message, unsigned char len) {
 
 
 bool LibCanProtSend::sendSetGpioPwm(unsigned char gpio, unsigned char angle) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_GPIO_PWM, true, 2);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_GPIO_PWM, 2);
 
   *p_buf++ = gpio;
   *p_buf++ = angle;
@@ -196,7 +187,7 @@ bool LibCanProtSend::sendSetGpioPwm(unsigned char gpio, unsigned char angle) {
 
 
 bool LibCanProtSend::sendSetRelay(unsigned char index, bool status) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_SET_RELAY, true, 2);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_SET_RELAY, 2);
 
   *p_buf++ = index;
   *p_buf++ = status;
@@ -207,7 +198,7 @@ bool LibCanProtSend::sendSetRelay(unsigned char index, bool status) {
 
 
 int LibCanProtSend::sendGetPinDigital(unsigned char pin) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_GET_PIN_DIGITAL, true, 1);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_GET_PIN_DIGITAL, 1);
 
   *p_buf++ = pin;
   envoiMessage();
@@ -226,7 +217,7 @@ int LibCanProtSend::sendGetPinDigital(unsigned char pin) {
 
 
 int LibCanProtSend::sendGetPinAnalog(unsigned char pin) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_GET_PIN_ANALOGIQUE, true, 1);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_GET_PIN_ANALOGIQUE, 1);
 
   *p_buf++ = pin;
   envoiMessage();
@@ -249,7 +240,7 @@ int LibCanProtSend::sendGetPinAnalog(unsigned char pin) {
 
 
 int LibCanProtSend::sendGetColor(unsigned char nbColor ) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_GET_COLOR, true, 1);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_GET_COLOR, 1);
 
   *p_buf++ = nbColor;
   envoiMessage();
@@ -266,7 +257,7 @@ int LibCanProtSend::sendGetColor(unsigned char nbColor ) {
 
 
 unsigned char LibCanProtSend::sendLcdControl(unsigned char cmd, unsigned char val1, unsigned char val2) {
-  unsigned char* p_buf = initMessageCommande(BUS_CAN_LCD_CONTROL, true, 1);
+  unsigned char* p_buf = initMessageCommand(BUS_CAN_LCD_CONTROL, 1);
 
   *p_buf++ = cmd;
 
@@ -289,38 +280,52 @@ unsigned char LibCanProtSend::sendLcdControl(unsigned char cmd, unsigned char va
 
   if (m_bufferCan[3] != cmd) {
     Serial.println("Bad reply for BUS_CAN_LCD_CONTROL");
-    return (0);
+    return 0;
   }
 
   switch (cmd) {
-    case BUS_CAN_LCD_CMD_CLEAR:          return(0);
-    case BUS_CAN_LCD_CMD_GET_MAX_LINE:   return(m_bufferCan[4]);
-    case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: return(m_bufferCan[4]);
-    case BUS_CAN_LCD_CMD_GET_CUR_LINE:   return(m_bufferCan[4]);
-    case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: return(m_bufferCan[4]);
-    case BUS_CAN_LCD_CMD_SET_CURSOR:     return(0);
-    case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  return(0);
-    default: break;
+    case BUS_CAN_LCD_CMD_GET_MAX_LINE:   //return(m_bufferCan[4]);
+    case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: //return(m_bufferCan[4]);
+    case BUS_CAN_LCD_CMD_GET_CUR_LINE:   //return(m_bufferCan[4]);
+    case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: //return(m_bufferCan[4]);
+      val1 = m_bufferCan[4];
+      canProtCom.displayLcdControlInfo(cmd, val1, 0);
+      return val1;
+    default: 
+      canProtCom.displayLcdControlInfo(cmd, val1, val2);
+      return 0;
   }
-  return (0);
+  return 0;
 }
 
 
-void LibCanProtSend::sendLcdDisplay( char* p_text, unsigned char nbChar ) {
-  unsigned char * p_buf = initMessageCommande(BUS_CAN_LCD_DISPLAY, true, nbChar);
+bool LibCanProtSend::sendLcdDisplay( char* p_text, unsigned char nbChar ) {
+  unsigned char * p_buf = initMessageCommand(BUS_CAN_LCD_DISPLAY, nbChar);
 
   for (int i = 0; i < nbChar; i++) { *p_buf++ = p_text[i]; }
 
   envoiMessage();
-
-  if (waitReponse(BUS_CAN_LCD_DISPLAY) == false) { return 0; }
-
   canProtCom.displayLcdDisplayInfo(p_text, m_bufferCan[2]);
+  return waitReponse(BUS_CAN_LCD_DISPLAY);
 }
 
 
+void LibCanProtSend::setDebug(bool debug) {
+  m_debug = debug;
+  canProtCom.setDebug(debug);
+}
+
 
 //========== Routines de gestion des messages ========
+
+unsigned char* LibCanProtSend::initMessageCommand(unsigned char cmd, unsigned char len) {
+  purgeMessageRecu(); // Pour ne pas traiter un message précédent reçu avec retard
+  m_bufferCan[0] = CAN_MAGIC_TAG;
+  m_bufferCan[1] = cmd;
+  m_bufferCan[2] = len;
+  return &(m_bufferCan[3]);
+}
+
 
 void LibCanProtSend::envoiMessage(void) {
   unsigned char cmd = m_bufferCan[1] & 0x7F;
@@ -341,7 +346,8 @@ bool LibCanProtSend::waitReponse(unsigned char cmd) {
   unsigned char len;
 
   while (timeOut > 0) {
-    if (mp_canBus->getMessage(m_bufferCan) != 0) {
+    len = mp_canBus->getMessage(m_bufferCan);
+    if (len != 0) {
       if (m_bufferCan[0] != CAN_MAGIC_TAG) {
         if (m_debug == true) { Serial.print(" !!BAD MAGICTAG!! "); Serial.println(m_bufferCan[0], HEX); }
         return false;
@@ -361,14 +367,9 @@ bool LibCanProtSend::waitReponse(unsigned char cmd) {
 
 
 void LibCanProtSend::purgeMessageRecu(void) {
-  while (mp_canBus->getMessage(m_bufferCan) != 0)
+  while (mp_canBus->getMessage(m_bufferCan) != 0) {
     if(m_debug== true) Serial.println("CAN purge");
-}
-
-
-void LibCanProtSend::setDebug(bool debug) {
-  m_debug = debug; 
-  canProtCom.setDebug(debug);
+  }
 }
 
 
@@ -449,16 +450,16 @@ bool LibCanProtRecv::gestionMessage(void) {
 
 void LibCanProtRecv::ping(void) {
   canProtCom.displayAck(BUS_CAN_PING_ACK);
-  returnAck(BUS_CAN_PING_ACK);
+  replyAck(BUS_CAN_PING_ACK);
 }
 
 
 void LibCanProtRecv::setPinDigital(void) {
-  unsigned char pin = m_bufferCan[3];
+  unsigned char pin    = m_bufferCan[3];
   unsigned char status = m_bufferCan[4];
   digitalWrite(pin, status);
   canProtCom.displayPinInfo(pin, status);
-  returnAck(BUS_CAN_SET_PIN_DIGITAL);
+  replyAck(BUS_CAN_SET_PIN_DIGITAL);
 }
 
 
@@ -469,7 +470,7 @@ void LibCanProtRecv::setPinAnalog(void) {
   val += m_bufferCan[5];
   analogWrite(pin, val);
   canProtCom.displayPinInfo(pin, val);
-  returnAck(BUS_CAN_SET_PIN_ANALOGIQUE);
+  replyAck(BUS_CAN_SET_PIN_ANALOGIQUE);
 }
 
 
@@ -497,7 +498,7 @@ void LibCanProtRecv::setMoteur(unsigned char cmd) {
   p_moteur->moteurDroit(vitesseDroite);
 
   canProtCom.displayVitessesInfo(vitesseGauche, vitesseDroite);
-  returnAck(cmd);
+  replyAck(cmd);
 }
 
 
@@ -507,20 +508,31 @@ void LibCanProtRecv::displayString(void) {
 
 
 void LibCanProtRecv::getPinDigital(void) {
-  unsigned char pin = m_bufferCan[3];
+  unsigned char pin    = m_bufferCan[3];
+  unsigned char status = digitalRead(pin);
+
   if (m_debug == true) { Serial.println(pin); }
 
-  unsigned char status = digitalRead(pin);
-  returnGetPinDigital(pin, status);
+  unsigned char* p_buf = initMessageReply(BUS_CAN_GET_PIN_DIGITAL, 2);
+  *p_buf++ = pin;
+  *p_buf++ = status;
+  envoiMessage();
+  canProtCom.displayPinInfo(pin, status);
 }
 
 
 void LibCanProtRecv::getPinAnalog(void) {
-  unsigned char pin = m_bufferCan[3];
+  unsigned char pin    = m_bufferCan[3];
+  unsigned short value = analogRead(pin);
+
   if (m_debug == true) { Serial.println(pin); }
 
-  unsigned short value = analogRead(pin);
-  returnGetPinAnalog(pin, value);
+  unsigned char* p_buf = initMessageReply(BUS_CAN_GET_PIN_ANALOGIQUE, 3);
+  *p_buf++ = pin;
+  *p_buf++ = value >> 8;
+  *p_buf++ = value & 0xFF;
+  envoiMessage();
+  canProtCom.displayPinInfo(pin, value);
 }
 
 
@@ -548,9 +560,10 @@ void LibCanProtRecv::getColor(void) {
     Serial.println("CANbus !! Gestionnaire Color non initialise !!");
   }
 
-  color = 0x1B;
-
-  returnGetColor(color);
+  unsigned char* p_buf = initMessageReply(BUS_CAN_GET_COLOR, 1);
+  *p_buf++ = color;
+  envoiMessage();
+  canProtCom.displayColorInfo(color);
 }
 
 
@@ -564,7 +577,9 @@ void LibCanProtRecv::setGpioPwm(void) {
     mp_gpio->set(gpio - 1, angle);
   }
   canProtCom.displayGpioAngleInfo(gpio, angle);
-  returnAck(BUS_CAN_SET_GPIO_PWM);
+  replyAck
+  
+  (BUS_CAN_SET_GPIO_PWM);
 }
 
 
@@ -574,43 +589,39 @@ void LibCanProtRecv::setRelay(void) {
 
   digitalWrite(m_pinRelay[relay - 1], (status == LOW ? HIGH : LOW));
   canProtCom.displayRelayStatus(relay, status);
-  returnAck(BUS_CAN_SET_RELAY);
+  replyAck(BUS_CAN_SET_RELAY);
 }
 
 
 void LibCanProtRecv::lcdControl(void) {
-  unsigned char  val;
   bool           flag  = false;
   unsigned char  cmd   = m_bufferCan[3];
-  unsigned char* p_par = &m_bufferCan[4];
+  unsigned char  val1  = m_bufferCan[4];
+  unsigned char  val2  = m_bufferCan[5];
 
   if (mp_lcd == NULL) {
     Serial.println("CANbus !! Gestionnaire LCD non initialise !!");
-    returnAck(BUS_CAN_LCD_CONTROL);
+    replyAck(BUS_CAN_LCD_CONTROL);
   }
 
   switch (cmd) {
-  case BUS_CAN_LCD_CMD_CLEAR:            mp_lcd->clearDisplay();                        break;
-    case BUS_CAN_LCD_CMD_GET_MAX_LINE:   val = mp_lcd->getMaxLineText();   flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: val = mp_lcd->getMaxColumnText(); flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_CUR_LINE:   val = mp_lcd->getLineText();      flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: val = mp_lcd->getColumnText();    flag = true; break;
-    case BUS_CAN_LCD_CMD_SET_CURSOR:     mp_lcd->setCursorText(p_par[0], p_par[1]);     break;
-    case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  mp_lcd->setTextSize(p_par[0]);                 break;
+    case BUS_CAN_LCD_CMD_CLEAR:          mp_lcd->clearDisplay();                         break;
+    case BUS_CAN_LCD_CMD_GET_MAX_LINE:   val1 = mp_lcd->getMaxLineText();   flag = true; break;
+    case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: val1 = mp_lcd->getMaxColumnText(); flag = true; break;
+    case BUS_CAN_LCD_CMD_GET_CUR_LINE:   val1 = mp_lcd->getLineText();      flag = true; break;
+    case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: val1 = mp_lcd->getColumnText();    flag = true; break;
+    case BUS_CAN_LCD_CMD_SET_CURSOR:     mp_lcd->setCursorText(val1,val2);          break;
+    case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  mp_lcd->setTextSize(val1);                 break;
     default : break;
   }
 
-  unsigned char* p_buf = m_bufferCan;
-  *p_buf++ = CAN_MAGIC_TAG;
-  *p_buf++ = BUS_CAN_LCD_CONTROL + 0x80;
-  *p_buf++ = (flag==true ? 2 : 1);
+  unsigned char* p_buf = initMessageReply(BUS_CAN_LCD_CONTROL, 0);
+  addMessageReplyLen(flag == true ? 2 : 1);
   *p_buf++ = cmd;
-  if( flag==true ) *p_buf++ = val;
-
+  if (flag == true) *p_buf++ = val1;
   envoiMessage();
-  canProtCom.displayLcdControlInfo(cmd,val);
+  canProtCom.displayLcdControlInfo(cmd, val1, val2);
 }
-
 
 
 void LibCanProtRecv::lcdDisplay(void) {
@@ -625,56 +636,32 @@ void LibCanProtRecv::lcdDisplay(void) {
     memcpy(str, &(m_bufferCan[3]), m_bufferCan[2]);
     mp_lcd->print(str);
   }
-  returnAck(BUS_CAN_LCD_DISPLAY);
+  replyAck(BUS_CAN_LCD_DISPLAY);
 }
 
 
-void LibCanProtRecv::returnAck(unsigned char cmd) {
-  unsigned char* p_buf = m_bufferCan;
-  *p_buf++ = CAN_MAGIC_TAG;
-  *p_buf++ = cmd + 0x80;
+void LibCanProtRecv::replyAck(unsigned char cmd) {
+  initMessageReply(cmd);
   envoiMessage();
   canProtCom.displayAck(cmd);
 }
 
 
-void LibCanProtRecv::returnGetPinDigital(unsigned char pin, unsigned char status) {
-  unsigned char* p_buf = m_bufferCan;
-  *p_buf++ = CAN_MAGIC_TAG;
-  *p_buf++ = BUS_CAN_GET_PIN_DIGITAL + 0x80;
-  *p_buf++ = 2;
-  *p_buf++ = pin;
-  *p_buf++ = status;
-  envoiMessage();
-  canProtCom.displayPinInfo(pin, status);
-}
-
-
-void LibCanProtRecv::returnGetPinAnalog(unsigned char pin, unsigned short value) {
-  unsigned char* p_buf = m_bufferCan;
-  *p_buf++ = CAN_MAGIC_TAG;
-  *p_buf++ = BUS_CAN_GET_PIN_ANALOGIQUE + 0x80;
-  *p_buf++ = 3;
-  *p_buf++ = pin;
-  *p_buf++ = value >> 8;
-  *p_buf++ = value & 0xFF;
-  envoiMessage();
-  canProtCom.displayPinInfo(pin, value);
-}
-
-
-void LibCanProtRecv::returnGetColor(unsigned char color) {
-  unsigned char* p_buf = m_bufferCan;
-  *p_buf++ = CAN_MAGIC_TAG;
-  *p_buf++ = BUS_CAN_GET_COLOR + 0x80;
-  *p_buf++ = 1;
-  *p_buf++ = color;
-  envoiMessage();
-  canProtCom.displayColorInfo(color);
+void LibCanProtRecv::setDebug(bool debug) {
+  m_debug = debug;
+  canProtCom.setDebug(debug);
 }
 
 
 //========== Routines de gestion des messages ========
+
+unsigned char* LibCanProtRecv::initMessageReply(unsigned char reply, unsigned char len) {
+  m_bufferCan[0] = CAN_MAGIC_TAG;
+  m_bufferCan[1] = reply + 0x80;
+  m_bufferCan[2] = len;
+  return &(m_bufferCan[3]);
+}
+
 
 void LibCanProtRecv::envoiMessage(void) {
   unsigned char cmd = m_bufferCan[1] & 0x7F;
@@ -688,19 +675,6 @@ void LibCanProtRecv::envoiMessage(void) {
     canProtCom.displayMessageString(cmd);
   }
 }
-
-
-void LibCanProtRecv::purgeMessageRecu(void) {
-  while (mp_canBus->getMessage(m_bufferCan) != 0)
-    if (m_debug == true) Serial.println("CAN purge");
-}
-
-
-void LibCanProtRecv::setDebug(bool debug) {
-  m_debug = debug;
-  canProtCom.setDebug(debug);
-}
-
 
 
 //=====================================
@@ -764,18 +738,18 @@ void LibCanProtCommon::displayRelayStatus(unsigned char relay, bool status) {
 }
 
 
-void LibCanProtCommon::displayLcdControlInfo(unsigned char cmd, unsigned char val) {
-    if (m_debug == false) return;
+void LibCanProtCommon::displayLcdControlInfo(unsigned char cmd, unsigned char val1, unsigned char val2 ) {
+  if (m_debug == false) return;
 
     Serial.print("LCD_CMD");
     switch (cmd) {
       case BUS_CAN_LCD_CMD_CLEAR:          Serial.print("_CLEAR"); break;
-      case BUS_CAN_LCD_CMD_GET_MAX_LINE:   Serial.print("_GET_MAX_LINE=");   Serial.print(val); break;
-      case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: Serial.print("_GET_MAX_COLUMN="); Serial.print(val); break;
-      case BUS_CAN_LCD_CMD_GET_CUR_LINE:   Serial.print("_GET_CUR_LINE=");   Serial.print(val); break;
-      case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: Serial.print("_GET_CUR_COLUMN="); Serial.print(val); break;
-      case BUS_CAN_LCD_CMD_SET_CURSOR:     Serial.print("_LCD_CMD_SET_CURSOR "); break;
-      case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  Serial.print("_LCD_CMD_SET_TEXT_SIZE "); break;
+      case BUS_CAN_LCD_CMD_GET_MAX_LINE:   Serial.print("_GET_MAX_LINE=");   Serial.print(val1); break;
+      case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: Serial.print("_GET_MAX_COLUMN="); Serial.print(val1); break;
+      case BUS_CAN_LCD_CMD_GET_CUR_LINE:   Serial.print("_GET_CUR_LINE=");   Serial.print(val1); break;
+      case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: Serial.print("_GET_CUR_COLUMN="); Serial.print(val1); break;
+      case BUS_CAN_LCD_CMD_SET_CURSOR:     Serial.print("_LCD_CMD_SET_CURSOR=");    Serial.print(val1); Serial.print("-");  Serial.print(val2); break;
+      case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  Serial.print("_LCD_CMD_SET_TEXT_SIZE="); Serial.print(val1); break;
       default: Serial.print(" inconnue"); break;
     }
     Serial.println("");
@@ -788,7 +762,6 @@ void LibCanProtCommon::displayLcdDisplayInfo(char* p_text, unsigned char nbChar)
   }
   Serial.println("");
 }
-
 
 
 void LibCanProtCommon::displayMessageString(unsigned char cmd) {

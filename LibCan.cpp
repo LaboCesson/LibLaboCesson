@@ -601,19 +601,22 @@ void LibCanProtRecv::lcdControl(void) {
 
   if (mp_lcd == NULL) {
     Serial.println("CANbus !! Gestionnaire LCD non initialise !!");
-    replyAck(BUS_CAN_LCD_CONTROL);
+    val1 = 0;
+    val2 = 0;
+  }
+  else {
+    switch (cmd) {
+      case BUS_CAN_LCD_CMD_CLEAR:          mp_lcd->clearDisplay();                         break;
+      case BUS_CAN_LCD_CMD_GET_MAX_LINE:   val1 = mp_lcd->getMaxLineText();   flag = true; break;
+      case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: val1 = mp_lcd->getMaxColumnText(); flag = true; break;
+      case BUS_CAN_LCD_CMD_GET_CUR_LINE:   val1 = mp_lcd->getLineText();      flag = true; break;
+      case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: val1 = mp_lcd->getColumnText();    flag = true; break;
+      case BUS_CAN_LCD_CMD_SET_CURSOR:     mp_lcd->setCursorText(val1, val2);          break;
+      case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  mp_lcd->setTextSize(val1);                 break;
+      default: break;
+    }
   }
 
-  switch (cmd) {
-    case BUS_CAN_LCD_CMD_CLEAR:          mp_lcd->clearDisplay();                         break;
-    case BUS_CAN_LCD_CMD_GET_MAX_LINE:   val1 = mp_lcd->getMaxLineText();   flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_MAX_COLUMN: val1 = mp_lcd->getMaxColumnText(); flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_CUR_LINE:   val1 = mp_lcd->getLineText();      flag = true; break;
-    case BUS_CAN_LCD_CMD_GET_CUR_COLUMN: val1 = mp_lcd->getColumnText();    flag = true; break;
-    case BUS_CAN_LCD_CMD_SET_CURSOR:     mp_lcd->setCursorText(val1,val2);          break;
-    case BUS_CAN_LCD_CMD_SET_TEXT_SIZE:  mp_lcd->setTextSize(val1);                 break;
-    default : break;
-  }
 
   unsigned char* p_buf = initMessageReply(BUS_CAN_LCD_CONTROL, 0);
   addMessageReplyLen(flag == true ? 2 : 1);

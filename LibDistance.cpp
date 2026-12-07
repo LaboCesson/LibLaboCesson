@@ -9,7 +9,6 @@
 #include "LibDistance.h"
 
 #define LIBDISTANCE_ANTIREBOND      5 // Duréee possible de rebond du détecteur en ms
-#define LIBDISTANCE_DEFAULT_SPEED 220 // Vitesse par défaut pour les distances courtes en mm/sec
 
 
 static t_LibDistance_ctx libDistanceWorkGauche;
@@ -17,9 +16,9 @@ static t_LibDistance_ctx libDistanceWorkDroite;
 
 
 LibDistance::LibDistance(unsigned int pinRoueGauche, unsigned int pinRoueDroite) {
-	m_pinRoueGauche = pinRoueGauche;
-	m_pinRoueDroite = pinRoueDroite;
-  m_nbPoint       = 1; // pour éviter des divisions par 0
+  m_pinRoueGauche = pinRoueGauche;
+  m_pinRoueDroite = pinRoueDroite;
+  m_nbPoint = 1; // pour éviter des divisions par 0
 }
 
 
@@ -31,7 +30,10 @@ void LibDistance::begin(unsigned int diametre, unsigned int nbPoint, bool levelD
   m_begin    = true;
 
   if (m_nbPoint <= 0) m_nbPoint = 1; // pour éviter des divisions par 0
- 
+
+  if (m_pinRoueGauche != 0) pinMode(m_pinRoueGauche, INPUT_PULLUP);
+  if (m_pinRoueDroite != 0) pinMode(m_pinRoueDroite, INPUT_PULLUP);
+
   if (m_pinRoueGauche != 0) {
     pinMode(m_pinRoueGauche, INPUT_PULLUP);
     initCtxRoue(&libDistanceWorkGauche, m_pinRoueGauche);
@@ -54,21 +56,21 @@ void LibDistance::initCtxRoue(t_LibDistance_ctx* p_ctx, unsigned int pinDetector
     m_defaultSpeed = p_ctx->firstVitesse;
   }
 
-	p_ctx->nbPoint         = m_nbPoint;
+  p_ctx->nbPoint         = m_nbPoint;
   p_ctx->pinDetector     = pinDetector;
   p_ctx->circonference   = (m_diametre * 314)/10;
-	p_ctx->sectionSize     = p_ctx->circonference/m_nbPoint;
+  p_ctx->sectionSize     = p_ctx->circonference/m_nbPoint;
   p_ctx->levelDetector   = m_levelDetector;
   p_ctx->dureeAntirebond = m_dureeAntirebond;
 
   for(int i=0; i<LIBDISTANCE_MAX_SECTION; i++ ) p_ctx->detectionTime[i]=0;
   p_ctx->indexTable = 0;
-	p_ctx->nbTime     = 0;
+  p_ctx->nbTime     = 0;
 
   p_ctx->nbDetection    = 0;
-	p_ctx->lastVitesse    = 0;
-	p_ctx->firstVitesse   = m_defaultSpeed;
-	p_ctx->vitesseMoyenne = m_defaultSpeed;
+  p_ctx->lastVitesse    = 0;
+  p_ctx->firstVitesse   = m_defaultSpeed;
+  p_ctx->vitesseMoyenne = m_defaultSpeed;
   p_ctx->lastInterrupt     = 0;
   p_ctx->firstSectionTime  = 0;
   p_ctx->lastDetectionTime = 0;

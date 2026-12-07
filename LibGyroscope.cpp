@@ -13,17 +13,13 @@
 #define PERIODE_UPDATE_DISPLAY 200 // Période de mise à jour de l'affichage d'un angle
 
 
-LibGyroscope::LibGyroscope(uint8_t address, void *wireObj) :
-  mpu() {
+LibGyroscope::LibGyroscope() : mpu() {
   m_begin  = false;
   m_period = PERIODE_GESTION;
-  if( wireObj == 0) Wire.begin(); // Si Wire n'a pas été initialisé plus haut, on le fait ici
 }
 
 
 void LibGyroscope::begin(void) {
-  Wire.setClock(400000); // 400kHz I2C clock
-
   mpu.initialize(); /*Initialize device*/
 
   /*Verify connection*/

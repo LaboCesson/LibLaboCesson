@@ -34,7 +34,7 @@ typedef enum {
 class LibGyroscope
 {
   public:
-    LibGyroscope(uint8_t address = MPU6050_DEFAULT_ADDRESS, void *wireObj = 0);
+    LibGyroscope(void);
 
     /// \details Permet d'initialiser et de valider le gyroscope
     void begin(void);

@@ -1,17 +1,18 @@
 /*!
- * \file 	LibJumper.h
- * \brief 	Le fichier de définition de la classe LibJumper
+ * \file 	LibIo.h
+ * \brief 	Le fichier de définition de la classe LibJumperet LibLed
  * \author  LaboCesson
- * \version 2.0
- * \date    Octobre 2025
+ * \version 3.0
+ * \date    Décembre 2026
  */
 
-#ifndef _LIB_JUMPER_H_
-#define _LIB_JUMPER_H_
+#ifndef _LIB_IO_H_
+#define _LIB_IO_H_
 
 #include "arduino.h"
 
 #define MAX_NB_JUMPERS 8
+#define MAX_NB_LEDS    8
 
 /// \deprecated
 typedef enum {
@@ -49,10 +50,10 @@ class LibJumper
     /// \deprecated
     t_pamiTeam getTeam(void);
 
-    /// \details Retourne le numéro de l'équipe auquel appartient le PAMI
+    /// \details Retourne le numéro de l'équipe auquel appartient le PAMI (0-4)
     unsigned char getTeamNb(void);
     
-	/// \details Retourne le numéro du PAMI
+	/// \details Retourne le numéro du PAMI  (1-\ref MAX_NB_JUMPERS)
      unsigned char getPami(void);
 
      /// \details Affiche les références du PAMI
@@ -70,5 +71,40 @@ class LibJumper
   protected:
 };
 
+
+
+/// \class LibLed
+/// \brief Gestion des LEDs d'un PAMI
+class LibLed
+{
+  public:
+    LibLed(
+      unsigned char* ledsPinList, ///< Pointeur vers la liste des pins associées aux Leds
+      unsigned char  nbPinInTab   ///< Nombre de pins dans la liste
+    );
+
+    /// \details Allume une LED
+    void setLedOn(
+      unsigned char indexLed ///< Index de la LED (1-\ref MAX_NB_LEDS)
+    );
+
+    /// \details Eteint une LED
+    void setLedOff(
+      unsigned char indexLed ///< Index de la LED (1-\ref MAX_NB_LEDS)
+    );
+
+    /// \details Retourne le nombre de Leds (0-\ref MAX_NB_LEDS)
+    unsigned char resetLed(void) { return m_nbLeds; }
+
+  private:
+    /// \details Retourne le nombre de Leds (0-\ref MAX_NB_LEDS)
+    void setLed(
+      unsigned char indexLed, ///< Index de la LED (1-\ref MAX_NB_LEDS)
+      bool          ledStatus ///< Nouvel état de la pin associée à la LED
+    );
+
+    unsigned char m_nbLeds;
+    unsigned char m_pinLeds[MAX_NB_LEDS];
+};
 
 #endif

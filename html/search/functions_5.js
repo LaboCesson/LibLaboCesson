@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['gestion_0',['gestion',['../class_lib_aff1637.html#a6e2275a17b26d45e1b8138b2ce5cbaf1',1,'LibAff1637::gestion()'],['../class_lib_chrono.html#a8d3e8c6475f145fe937080f42f62c120',1,'LibChrono::gestion()'],['../class_lib_tcs3472.html#ac03e686156062b2c66a45ee4e5026d3c',1,'LibTcs3472::gestion()'],['../class_lib_multi_tcs3472.html#aa43f891b2c6bfaa6186bfb53b6ac0a02',1,'LibMultiTcs3472::gestion()'],['../class_lib_gyroscope.html#a5826eb81caba1b34ef7ba730b7de7dd4',1,'LibGyroscope::gestion()'],['../class_lib_moteur_s.html#a3e03c7417c4266136bf9c023dea6c892',1,'LibMoteurS::gestion()'],['../class_lib_pami2026_basic.html#acd8590f8658b3de710683ac760ccce74',1,'LibPami2026Basic::gestion()'],['../class_lib_pami2026_ninja.html#a345a459b76dc471dea7e4e34a677f5e5',1,'LibPami2026Ninja::gestion()'],['../class_lib_pami2026_ninja_omni.html#ab3ca2da636bb39576689c08ea0417e50',1,'LibPami2026NinjaOmni::gestion()']]],
-  ['gestionmessage_1',['gestionMessage',['../class_lib_can_prot_recv.html#aef8e8f44c41ab234e8b9166b3b3409c2',1,'LibCanProtRecv']]],
+  ['gestion_0',['gestion',['../class_lib_aff1637.html#a6e2275a17b26d45e1b8138b2ce5cbaf1',1,'LibAff1637::gestion()'],['../class_lib_chrono.html#a8d3e8c6475f145fe937080f42f62c120',1,'LibChrono::gestion()'],['../class_lib_tcs3472.html#ac03e686156062b2c66a45ee4e5026d3c',1,'LibTcs3472::gestion()'],['../class_lib_multi_tcs3472.html#aa43f891b2c6bfaa6186bfb53b6ac0a02',1,'LibMultiTcs3472::gestion()'],['../class_lib_gyroscope.html#a5826eb81caba1b34ef7ba730b7de7dd4',1,'LibGyroscope::gestion()'],['../class_lib_moteur_s.html#a3e03c7417c4266136bf9c023dea6c892',1,'LibMoteurS::gestion()'],['../class_lib_pami2027.html#a3e0d381dec2f52b733d42859c1de7b55',1,'LibPami2027::gestion()']]],
+  ['gestionmessage_1',['gestionMessage',['../class_lib_can_prot_recv.html#afbdb34376d3b390407e7267284ae25cb',1,'LibCanProtRecv']]],
   ['get_2',['get',['../class_lib_gpio.html#af64c388c862f1d2b26c7f27359838f5c',1,'LibGpio']]],
   ['getangle_3',['getAngle',['../class_lib_gyroscope.html#af95a0a325a3cadc5be1903f92f883d75',1,'LibGyroscope::getAngle(t_gyroscopeAxis axis)'],['../class_lib_gyroscope.html#a49ee8df3936164e7ea6f5ef27698a763',1,'LibGyroscope::getAngle()']]],
   ['getangles_4',['getAngles',['../class_lib_gyroscope.html#a5ec7da0390f760325235dbf9363a855b',1,'LibGyroscope']]],
@@ -20,9 +20,9 @@ var searchData=
   ['getnbcontacts_17',['getNbContacts',['../class_lib_matrice.html#a8e8f3cc93f4d95ea66de7071f661864b',1,'LibMatrice']]],
   ['getpami_18',['getPami',['../class_lib_jumper.html#a1fabecd2aa24f24a0e1c4cb0d5712d3e',1,'LibJumper']]],
   ['getrgb_19',['getRGB',['../class_lib_tcs3472.html#ae9c1fd8f0fc538c704579e38c3e43e05',1,'LibTcs3472']]],
-  ['getside_20',['getSide',['../class_lib_pami2026_basic.html#a1f40ab926b178a44b32130e7d641af08',1,'LibPami2026Basic::getSide()'],['../class_lib_pami2026_ninja.html#a7a4b3ddb57117fbea88a0d210646db05',1,'LibPami2026Ninja::getSide()']]],
-  ['getsselectedline_21',['getSselectedLine',['../class_lib_mux_i2c.html#abcd7005c08eb9bf25ef3f6d1c2ac6c07',1,'LibMuxI2c']]],
-  ['getteam_22',['getTeam',['../class_lib_jumper.html#a0e6d1e06c9f4ea56c72b53eece83d4bf',1,'LibJumper']]],
+  ['getsselectedline_20',['getSselectedLine',['../class_lib_mux_i2c.html#abcd7005c08eb9bf25ef3f6d1c2ac6c07',1,'LibMuxI2c']]],
+  ['getteam_21',['getTeam',['../class_lib_jumper.html#a0e6d1e06c9f4ea56c72b53eece83d4bf',1,'LibJumper']]],
+  ['getteamnb_22',['getTeamNb',['../class_lib_jumper.html#a6468991ef86761a8efd97a08a8411c8e',1,'LibJumper']]],
   ['gettemperature_23',['getTemperature',['../class_lib_tcs3472.html#a6a7fa95f7c90b51899baa1d7a68d5931',1,'LibTcs3472']]],
   ['gettouche_24',['getTouche',['../class_lib_clavier.html#af8d058f6e9b9a07113b468cf16f3513f',1,'LibClavier']]],
   ['getvalue_25',['getValue',['../class_lib_chrono.html#a8e841a480a775bab2b5358d6db576076',1,'LibChrono']]],

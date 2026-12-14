@@ -102,14 +102,14 @@ $(function(){initNavTree('_u_s_e__l_i_b_r_a_r_y.html',''); initResizable(true); 
 <div class="textblock"><p>La librairie <b>LibLaboCesson</b> permet de faciliter le développement des robots et PAMI en proposant une interface de contrôle des différents éléments le constituant</p>
 <p>La Librairie est composée de deux types de classes :</p><ul>
 <li>Des classes <em><b>basiques</b></em> permettant de gérer un composant (par exemple la classe <a class="el" href="class_lib_aff1637.html">LibAff1637</a> pour gérer un afficheur 7 Segments)</li>
-<li>Des classes <em><b>robot</b></em> permettant de gérer l'ensemble des composants d'un robot (par exemple <a class="el" href="class_lib_pami2026_basic.html">LibPami2026Basic</a> gère un PAMI basique du concours 2026)</li>
+<li>Des classes <em><b>robot</b></em> permettant de gérer l'ensemble des composants d'un robot (par exemple LibPami2026Basic gère un PAMI basique du concours 2026)</li>
 </ul>
 <p>Les classes <em><b>basiques</b></em> sont génériques et peuvent être utilisées dans un contexte quelconque. <br  />
  Les classes <em><b>robots</b></em> utilisent les classes <em><b>basiques</b></em> correspondant aux éléments du robot et définit le cas échéant les pins et interfaces associés à chaque éléments</p>
 <p>Par exemple la classe <a class="el" href="class_lib_aff1637.html">LibAff1637</a> permet de connecter l'afficheur sur n'importe quel port. <br  />
  Mais une classe <em><b>robots</b></em> appelera la classe <a class="el" href="class_lib_aff1637.html">LibAff1637</a> en définissant à quel port l'afficheur est connecté <br  />
  L'afficheur sera alors utilisable en utilisant par exemple un appel du type <em><b>pami2026basique.afficheur.displayValue(10)</b></em></p>
-<p>Par exemple, la classe <a class="el" href="class_lib_pami2026_basic.html">LibPami2026Basic</a> est composée des librairies suivantes :</p><ul>
+<p>Par exemple, la classe LibPami2026Basic est composée des librairies suivantes :</p><ul>
 <li><a class="el" href="class_lib_jumper.html">LibJumper</a> pour indiquer au PAMI qui il est et à quelle équipe il appartient</li>
 <li><a class="el" href="class_lib433_mhz.html">Lib433Mhz</a> pour permettre de recevoir l'ordre de début de la manche</li>
 <li><a class="el" href="class_lib_chrono.html">LibChrono</a> pour gérer le temps d'attente avant de partir vers un nid</li>

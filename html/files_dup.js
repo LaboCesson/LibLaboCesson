@@ -20,10 +20,10 @@ var files_dup =
     [ "LibGpio.h", "_lib_gpio_8h.html", "_lib_gpio_8h" ],
     [ "LibGyroscope.cpp", "_lib_gyroscope_8cpp.html", "_lib_gyroscope_8cpp" ],
     [ "LibGyroscope.h", "_lib_gyroscope_8h.html", "_lib_gyroscope_8h" ],
+    [ "LibIo.cpp", "_lib_io_8cpp.html", null ],
+    [ "LibIo.h", "_lib_io_8h.html", "_lib_io_8h" ],
     [ "LibJoystick.cpp", "_lib_joystick_8cpp.html", null ],
     [ "LibJoystick.h", "_lib_joystick_8h.html", "_lib_joystick_8h" ],
-    [ "LibJumper.cpp", "_lib_jumper_8cpp.html", null ],
-    [ "LibJumper.h", "_lib_jumper_8h.html", "_lib_jumper_8h" ],
     [ "LibLcd.cpp", "_lib_lcd_8cpp.html", null ],
     [ "LibLcd.h", "_lib_lcd_8h.html", "_lib_lcd_8h" ],
     [ "LibMatrice.cpp", "_lib_matrice_8cpp.html", null ],
@@ -36,8 +36,8 @@ var files_dup =
     [ "LibMoteurOmni.h", "_lib_moteur_omni_8h.html", "_lib_moteur_omni_8h" ],
     [ "LibMuxI2c.cpp", "_lib_mux_i2c_8cpp.html", null ],
     [ "LibMuxI2c.h", "_lib_mux_i2c_8h.html", "_lib_mux_i2c_8h" ],
-    [ "LibPami2026.cpp", "_lib_pami2026_8cpp.html", "_lib_pami2026_8cpp" ],
-    [ "LibPami2026.h", "_lib_pami2026_8h.html", "_lib_pami2026_8h" ],
+    [ "LibPami2027.cpp", "_lib_pami2027_8cpp.html", "_lib_pami2027_8cpp" ],
+    [ "LibPami2027.h", "_lib_pami2027_8h.html", "_lib_pami2027_8h" ],
     [ "LibTelemetre.cpp", "_lib_telemetre_8cpp.html", "_lib_telemetre_8cpp" ],
     [ "LibTelemetre.h", "_lib_telemetre_8h.html", "_lib_telemetre_8h" ]
 ];

@@ -14,7 +14,7 @@
 #define PAMI_2026_JUMPER_PIN2   2
 #define PAMI_2026_JUMPER_PIN3   3
 #define PAMI_2026_JUMPER_PIN4   4
-#define PAMI_2026_JUMPER_PIN5  34
+#define PAMI_2026_JUMPER_PIN5  38
 
 // Définition des jumpers associant une carte à un PAMI
 #define PAMI_JUMPER_TEAM_L  PAMI_2026_JUMPER_PIN1

@@ -4,9 +4,9 @@ var indexSectionsWithContent =
   1: "lt",
   2: "adlm",
   3: "abcdfgilmnprsuw",
-  4: "_acdfgijlmnoprstv",
+  4: "_acdfgijlmnoprsv",
   5: "t",
-  6: "acdglmnoprst",
+  6: "abcdglmnoprst",
   7: "abcdlmnopst",
   8: "4abcdegilprstu"
 };

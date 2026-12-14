@@ -1,6 +1,6 @@
 var class_lib_gyroscope =
 [
-    [ "LibGyroscope", "class_lib_gyroscope.html#a3095ec99a02110dd3bf30aa660ebb040", null ],
+    [ "LibGyroscope", "class_lib_gyroscope.html#aae5c355779478626787d1deabb7649e7", null ],
     [ "begin", "class_lib_gyroscope.html#a9e2a15f13998a505dcb611fdf7c2ef92", null ],
     [ "calibrate", "class_lib_gyroscope.html#a92d3f22f5985698533f19ae009733e77", null ],
     [ "display", "class_lib_gyroscope.html#a5f2c08c57e35248e1c473e0d8c1aca82", null ],

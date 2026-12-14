@@ -106,9 +106,11 @@ $(function(){initNavTree('_lib_can_8h.html',''); initResizable(true); });
 <p>Le fichier de définition des classes <a class="el" href="class_lib_can2515.html" title="La librairie LibCan2515 permet de gérer un bus CAN en émission et en réception.">LibCan2515</a> et LibCanProt.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;mcp2515_can.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="_lib_can_prot_def_8h_source.html">LibCanProtDef.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_lib_moteur_8h_source.html">LibMoteur.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_lib_color_8h_source.html">LibColor.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_lib_gpio_8h_source.html">LibGpio.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_lib_lcd_8h_source.html">LibLcd.h</a>&quot;</code><br />
 </div>
 <p><a href="_lib_can_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -133,7 +135,7 @@ Macros</h2></td></tr>
 <tr class="separator:abd657646c371f4f9d6aa7325b7a84ee6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0c189bd8d041239b94832fdec1b2ce7f" id="r_a0c189bd8d041239b94832fdec1b2ce7f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c189bd8d041239b94832fdec1b2ce7f">DEFAULT_CAN_ID</a>&#160;&#160;&#160;0x70</td></tr>
 <tr class="separator:a0c189bd8d041239b94832fdec1b2ce7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba38143fa913a3fac654a6b1ed590432" id="r_aba38143fa913a3fac654a6b1ed590432"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba38143fa913a3fac654a6b1ed590432">BUS_CAN_MESSAGE_MAX_SIZE</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:aba38143fa913a3fac654a6b1ed590432" id="r_aba38143fa913a3fac654a6b1ed590432"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba38143fa913a3fac654a6b1ed590432">BUS_CAN_MESSAGE_MAX_SIZE</a>&#160;&#160;&#160;MAX_CHAR_IN_MESSAGE</td></tr>
 <tr class="separator:aba38143fa913a3fac654a6b1ed590432"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a03575ca323f23b83d5d7c880cf01006f" id="r_a03575ca323f23b83d5d7c880cf01006f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03575ca323f23b83d5d7c880cf01006f">BUS_CAN_TIME_OUT</a>&#160;&#160;&#160;100</td></tr>
 <tr class="separator:a03575ca323f23b83d5d7c880cf01006f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -153,7 +155,7 @@ Macros</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BUS_CAN_MESSAGE_MAX_SIZE&#160;&#160;&#160;64</td>
+          <td class="memname">#define BUS_CAN_MESSAGE_MAX_SIZE&#160;&#160;&#160;MAX_CHAR_IN_MESSAGE</td>
         </tr>
       </table>
 </div><div class="memdoc">

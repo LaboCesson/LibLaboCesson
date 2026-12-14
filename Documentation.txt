@@ -87,6 +87,8 @@ http://www.wch-ic.com/downloads/CH341SER_EXE.html
 S'il s'agit d'un CP2102 ou CP2104 idem :
 https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
 
+Documenter l'outil esptool qui se trouve dans le repertoire  C:\Users\nameUser\appData\local\arduino15\packages\esp32\tools\esptool_py
+
 
 <!--==========================================================================================-->
 

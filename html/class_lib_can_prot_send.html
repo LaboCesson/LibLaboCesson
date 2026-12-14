@@ -139,8 +139,26 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:aa33b10f5f4dbd9dbcca947c6cdde339b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e23bea244b45c997e9eb9f56dab8dab" id="r_a8e23bea244b45c997e9eb9f56dab8dab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e23bea244b45c997e9eb9f56dab8dab">sendSetRelay</a> (unsigned char relay, bool status)</td></tr>
 <tr class="separator:a8e23bea244b45c997e9eb9f56dab8dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae9c1634fdefcc0640227b2dc68ce3d91" id="r_ae9c1634fdefcc0640227b2dc68ce3d91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9c1634fdefcc0640227b2dc68ce3d91">purgeMessageRecu</a> (void)</td></tr>
-<tr class="separator:ae9c1634fdefcc0640227b2dc68ce3d91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af59919922470b42f6cbdffae00b2d6e9" id="r_af59919922470b42f6cbdffae00b2d6e9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af59919922470b42f6cbdffae00b2d6e9">sendLcdSize</a> (void)</td></tr>
+<tr class="separator:af59919922470b42f6cbdffae00b2d6e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac577a4c4117d8e0d7ffd78e5d9f1a08a" id="r_ac577a4c4117d8e0d7ffd78e5d9f1a08a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac577a4c4117d8e0d7ffd78e5d9f1a08a">sendLcdClear</a> (void)</td></tr>
+<tr class="separator:ac577a4c4117d8e0d7ffd78e5d9f1a08a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85871c0ad9724c3e160699144311ea33" id="r_a85871c0ad9724c3e160699144311ea33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85871c0ad9724c3e160699144311ea33">sendLcdSetCursor</a> (unsigned char line, unsigned char column)</td></tr>
+<tr class="separator:a85871c0ad9724c3e160699144311ea33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69005044e53c402d360ffd5fce5b34d2" id="r_a69005044e53c402d360ffd5fce5b34d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69005044e53c402d360ffd5fce5b34d2">sendLcdSetTextSize</a> (unsigned char size)</td></tr>
+<tr class="separator:a69005044e53c402d360ffd5fce5b34d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af18e287ffe083dee6ae6288f0d54b640" id="r_af18e287ffe083dee6ae6288f0d54b640"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af18e287ffe083dee6ae6288f0d54b640">sendLcdGetMaxLine</a> (void)</td></tr>
+<tr class="separator:af18e287ffe083dee6ae6288f0d54b640"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24016422c94c0025c6e8b4107277c5df" id="r_a24016422c94c0025c6e8b4107277c5df"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24016422c94c0025c6e8b4107277c5df">sendLcdGetMaxColumn</a> (void)</td></tr>
+<tr class="separator:a24016422c94c0025c6e8b4107277c5df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3f12b6434bca6e4eddc086080533dc5" id="r_aa3f12b6434bca6e4eddc086080533dc5"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3f12b6434bca6e4eddc086080533dc5">sendLcdGetCurLine</a> (void)</td></tr>
+<tr class="separator:aa3f12b6434bca6e4eddc086080533dc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4287f9a2558cfbad93bf5f5471fea409" id="r_a4287f9a2558cfbad93bf5f5471fea409"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4287f9a2558cfbad93bf5f5471fea409">sendLcdGetCurColumn</a> (void)</td></tr>
+<tr class="separator:a4287f9a2558cfbad93bf5f5471fea409"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d61f0bc72d98d4a6bca7c7a3770c9a6" id="r_a1d61f0bc72d98d4a6bca7c7a3770c9a6"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d61f0bc72d98d4a6bca7c7a3770c9a6">sendLcdControl</a> (unsigned char cmd, unsigned char val1=0, unsigned char val2=0)</td></tr>
+<tr class="separator:a1d61f0bc72d98d4a6bca7c7a3770c9a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae62f64da5520d36372bcec1a7573660e" id="r_ae62f64da5520d36372bcec1a7573660e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae62f64da5520d36372bcec1a7573660e">sendLcdDisplay</a> (char *p_text, unsigned char nbChar)</td></tr>
+<tr class="separator:ae62f64da5520d36372bcec1a7573660e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf588c15a8ab0de5c2ca7f3d5e7b80a9" id="r_aaf588c15a8ab0de5c2ca7f3d5e7b80a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf588c15a8ab0de5c2ca7f3d5e7b80a9">setDebug</a> (bool debug)</td></tr>
 <tr class="separator:aaf588c15a8ab0de5c2ca7f3d5e7b80a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -182,26 +200,6 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Permet de valider l'interface CAN et le gestion du protocole </p><dl class="section return"><dt>Returns</dt><dd>Retourne true si le bus CAN est prêt et false sinon <br  />
  </dd></dl>
-
-</div>
-</div>
-<a id="ae9c1634fdefcc0640227b2dc68ce3d91" name="ae9c1634fdefcc0640227b2dc68ce3d91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9c1634fdefcc0640227b2dc68ce3d91">&#9670;&#160;</a></span>purgeMessageRecu()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void LibCanProtSend::purgeMessageRecu </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Permet de vider les messages reçus</p>
-<p>A utiliser avant l'envoi d'une commande avec une réponse pour s'assurer qu'une ancienne réponse après time_out serait prise en compte</p>
-<p>A utiliser également à la fin du setup </p>
 
 </div>
 </div>
@@ -282,6 +280,288 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Permet de lire l'état d'un pin de l'équipement distant </p><dl class="section return"><dt>Returns</dt><dd>Retourne l'état 0/1 ou -1 si aucune réponse n'a été reçu </dd></dl>
+
+</div>
+</div>
+<a id="ac577a4c4117d8e0d7ffd78e5d9f1a08a" name="ac577a4c4117d8e0d7ffd78e5d9f1a08a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac577a4c4117d8e0d7ffd78e5d9f1a08a">&#9670;&#160;</a></span>sendLcdClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LibCanProtSend::sendLcdClear </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Permet d'effacer le LCD </p>
+
+</div>
+</div>
+<a id="a1d61f0bc72d98d4a6bca7c7a3770c9a6" name="a1d61f0bc72d98d4a6bca7c7a3770c9a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d61f0bc72d98d4a6bca7c7a3770c9a6">&#9670;&#160;</a></span>sendLcdControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char LibCanProtSend::sendLcdControl </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>val1</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>val2</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Permet d'envoyer une commande de controle d'un LCD et d'une éventuele liste de paramètres </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cmd</td><td>Commande de cont  </td></tr>
+    <tr><td class="paramname">val1</td><td>Paramètre 1 optionnel  </td></tr>
+    <tr><td class="paramname">val2</td><td>Paramètre 2 optionnel </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae62f64da5520d36372bcec1a7573660e" name="ae62f64da5520d36372bcec1a7573660e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae62f64da5520d36372bcec1a7573660e">&#9670;&#160;</a></span>sendLcdDisplay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LibCanProtSend::sendLcdDisplay </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>p_text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>nbChar</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Permet d'afficher un message sur le LCD </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p_text</td><td>pointeur vers le texte à écrire  </td></tr>
+    <tr><td class="paramname">nbChar</td><td>Nombre de caractère à afficher (0-5) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4287f9a2558cfbad93bf5f5471fea409" name="a4287f9a2558cfbad93bf5f5471fea409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4287f9a2558cfbad93bf5f5471fea409">&#9670;&#160;</a></span>sendLcdGetCurColumn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char LibCanProtSend::sendLcdGetCurColumn </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Retourne la colonne courante du curseur du LCD </p>
+
+</div>
+</div>
+<a id="aa3f12b6434bca6e4eddc086080533dc5" name="aa3f12b6434bca6e4eddc086080533dc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3f12b6434bca6e4eddc086080533dc5">&#9670;&#160;</a></span>sendLcdGetCurLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char LibCanProtSend::sendLcdGetCurLine </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Retourne la ligne courante du curseur du LCD </p>
+
+</div>
+</div>
+<a id="a24016422c94c0025c6e8b4107277c5df" name="a24016422c94c0025c6e8b4107277c5df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24016422c94c0025c6e8b4107277c5df">&#9670;&#160;</a></span>sendLcdGetMaxColumn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char LibCanProtSend::sendLcdGetMaxColumn </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Retourne le nombre de colonnes maximum du LCD pour la taille courante </p>
+
+</div>
+</div>
+<a id="af18e287ffe083dee6ae6288f0d54b640" name="af18e287ffe083dee6ae6288f0d54b640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af18e287ffe083dee6ae6288f0d54b640">&#9670;&#160;</a></span>sendLcdGetMaxLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char LibCanProtSend::sendLcdGetMaxLine </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Retourne le nombre de lignes maximum du LCD pour la taille courante </p>
+
+</div>
+</div>
+<a id="a85871c0ad9724c3e160699144311ea33" name="a85871c0ad9724c3e160699144311ea33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85871c0ad9724c3e160699144311ea33">&#9670;&#160;</a></span>sendLcdSetCursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LibCanProtSend::sendLcdSetCursor </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>column</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Permet de positionner le curseur du LCD </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line</td><td>Numéro de la ligne (1-max)  </td></tr>
+    <tr><td class="paramname">column</td><td>Numéro de la colonne (1-max) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a69005044e53c402d360ffd5fce5b34d2" name="a69005044e53c402d360ffd5fce5b34d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69005044e53c402d360ffd5fce5b34d2">&#9670;&#160;</a></span>sendLcdSetTextSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LibCanProtSend::sendLcdSetTextSize </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Permet de changer la taille des caractères du LCD </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>Taille des caractères (1-4) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af59919922470b42f6cbdffae00b2d6e9" name="af59919922470b42f6cbdffae00b2d6e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59919922470b42f6cbdffae00b2d6e9">&#9670;&#160;</a></span>sendLcdSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LibCanProtSend::sendLcdSize </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Permet de lire les caractéristiqued du LCD </p><dl class="section return"><dt>Returns</dt><dd>Retourne le nombre de lignes et de colonnes avec le codage suivant :<br  />
+ bits 7-0 : nbColonne bits 15-8 : nbLigne Si 0 alors le LCD est absent </dd></dl>
 
 </div>
 </div>

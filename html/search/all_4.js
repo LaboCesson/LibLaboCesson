@@ -6,7 +6,7 @@ var searchData=
   ['can_5f2515_3',['CAN_2515',['../_lib_can_8h.html#abd657646c371f4f9d6aa7325b7a84ee6',1,'LibCan.h']]],
   ['can_5fbus_5fmax_5frelay_4',['CAN_BUS_MAX_RELAY',['../_lib_can_8h.html#ac537369b453ece54e368ca2aaa232b32',1,'LibCan.h']]],
   ['can_5fmagic_5ftag_5',['CAN_MAGIC_TAG',['../_lib_can_prot_def_8h.html#a2f1e0aa103f278060b2cb09b2c723239',1,'LibCanProtDef.h']]],
-  ['chrono_6',['chrono',['../class_lib_pami2026_basic.html#a61a5f9e748b56647ff339213d3c59aba',1,'LibPami2026Basic::chrono'],['../class_lib_pami2026_ninja.html#ae7d4cb0a562fdf15aa95b486e3671db4',1,'LibPami2026Ninja::chrono'],['../class_lib_pami2026_ninja_omni.html#aafa3072a074b3354ced13bb6264c00ae',1,'LibPami2026NinjaOmni::chrono']]],
+  ['chrono_6',['chrono',['../class_lib_pami2027.html#a27f9df847932f9eb398eee4311558203',1,'LibPami2027']]],
   ['chrono_5fmode_5fcompteur_7',['CHRONO_MODE_COMPTEUR',['../_lib_chrono_8h.html#a21371297017367f15eedbe1b8eb162f1a67a50891b7eaa9acc512eb422f2a180c',1,'LibChrono.h']]],
   ['chrono_5fmode_5fdecompte_8',['CHRONO_MODE_DECOMPTE',['../_lib_chrono_8h.html#a21371297017367f15eedbe1b8eb162f1ab05691e91cdb0b7c2ed3659d91a92177',1,'LibChrono.h']]],
   ['circonference_9',['circonference',['../structt___lib_distance__ctx.html#a9a87bb5bae5824f4e944aeea31d96e57',1,'t_LibDistance_ctx']]],

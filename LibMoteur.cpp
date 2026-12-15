@@ -75,10 +75,6 @@ void LibMoteur::begin(void) {
       pinMode(m_avantDroite  , OUTPUT); analogWrite(m_avantDroite, 0);
     #endif
     #ifdef ARDUINO_ARCH_ESP32
-pinMode(m_avantGauche, OUTPUT); digitalWrite(m_avantGauche, LOW);
-pinMode(m_arriereGauche, OUTPUT); digitalWrite(m_arriereGauche, LOW);
-pinMode(m_arriereDroite, OUTPUT); digitalWrite(m_arriereDroite, LOW);
-pinMode(m_avantDroite, OUTPUT); digitalWrite(m_avantDroite, LOW);
       m_attachStatus[MOTEUR_GAUCHE] = NO_ATTACH;
       m_attachStatus[MOTEUR_DROIT] = NO_ATTACH;
     #endif

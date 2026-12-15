@@ -23,89 +23,81 @@
 //=====================================
 
 LibMoteur::LibMoteur(unsigned char pinIn1, unsigned char pinIn2, unsigned char pinIn3, unsigned char pinIn4 ) {
+  m_typeDriver = MOTEUR_L298N_4;
   commonInit();
 
-  m_typeDriver   = MOTEUR_L298N_4;
-
-  m_frequency    = DEFAULT_FREQUENCY;
-  m_resolution   = DEFAULT_RESOLUTION;
-
-  #ifdef AVR
-    pinMode(m_avantGauche   = pinIn1, OUTPUT); analogWrite(m_avantGauche,  0);
-    pinMode(m_arriereGauche = pinIn2, OUTPUT); analogWrite(m_arriereGauche,0);
-    pinMode(m_arriereDroite = pinIn3, OUTPUT); analogWrite(m_arriereDroite,0);
-    pinMode(m_avantDroite   = pinIn4, OUTPUT); analogWrite(m_avantDroite,  0);
-  #endif
-
-  #ifdef ARDUINO_ARCH_ESP32
-    m_avantGauche   = pinIn1;
-    m_arriereGauche = pinIn2;
-    m_arriereDroite = pinIn3;
-    m_avantDroite   = pinIn4;
-
-    m_attachStatus[MOTEUR_GAUCHE] = NO_ATTACH;
-    m_attachStatus[MOTEUR_DROIT]  = NO_ATTACH;
-  #endif
+  m_avantGauche   = pinIn1;
+  m_arriereGauche = pinIn2;
+  m_arriereDroite = pinIn3;
+  m_avantDroite   = pinIn4;
 }
 
 
 LibMoteur::LibMoteur(unsigned char pinEna, unsigned char pinIn1, unsigned char pinIn2,
                      unsigned char pinIn3, unsigned char pinIn4, unsigned char pinEnb) {
+  m_typeDriver = MOTEUR_L298N_6;
   commonInit();
 
-  m_typeDriver = MOTEUR_L298N_6;
-
-  m_frequency  = DEFAULT_FREQUENCY;
-  m_resolution = DEFAULT_RESOLUTION;
-
-  pinMode(m_avantGauche   = pinIn1, OUTPUT); digitalWrite(m_avantGauche, LOW);
-  pinMode(m_arriereGauche = pinIn2, OUTPUT); digitalWrite(m_arriereGauche, LOW);
-  pinMode(m_arriereDroite = pinIn3, OUTPUT); digitalWrite(m_arriereDroite, LOW);
-  pinMode(m_avantDroite   = pinIn4, OUTPUT); digitalWrite(m_avantDroite, LOW);
-
-  #ifdef AVR
-    pinMode(m_enableGauche = pinEna, OUTPUT); analogWrite(m_enableGauche, 0);
-    pinMode(m_enableDroite = pinEnb, OUTPUT); analogWrite(m_enableDroite, 0);
-  #endif
-
-  #ifdef ARDUINO_ARCH_ESP32
-    ledcAttach(m_enableGauche, m_frequency, m_resolution); ledcWrite(m_enableGauche, 0);
-    ledcAttach(m_enableDroite, m_frequency, m_resolution); ledcWrite(m_enableDroite, 0);
-  #endif
+  m_enableGauche  = pinEna;
+  m_avantGauche   = pinIn1;
+  m_arriereGauche = pinIn2;
+  m_arriereDroite = pinIn3;
+  m_avantDroite   = pinIn4;
+  m_enableDroite  = pinEnb;
 }
 
 
 LibMoteur::LibMoteur(unsigned char pinGauche, unsigned char pinDroite) {
+  m_typeDriver = MOTEUR_SERVO;
   commonInit();
 
   m_pinGauche = pinGauche;
   m_pinDroite = pinDroite;
-  m_typeDriver = MOTEUR_SERVO;
-  return;
-
-  mp_servoGauche = new Servo();
-  mp_servoGauche->attach(m_pinGauche, DEFAULT_SERVO_MIN, DEFAULT_SERVO_MAX);
-  mp_servoGauche->writeMicroseconds(DEFAULT_SERVO_OFF);
-
-  mp_servoDroit = new Servo();
-  mp_servoDroit->attach(m_pinDroite, DEFAULT_SERVO_MIN, DEFAULT_SERVO_MAX);
-  mp_servoDroit->writeMicroseconds(DEFAULT_SERVO_OFF);
-
-  m_begin = true;
 }
 
 
 void LibMoteur::commonInit(void) {
   m_lastVitesseGauche = m_lastVitesseDroite = 0;
   m_directionGauche = m_directionDroite = false;
+  m_frequency  = DEFAULT_FREQUENCY;
+  m_resolution = DEFAULT_RESOLUTION;
 }
 
 
 void LibMoteur::begin(void) {
   if (m_begin == true) return;
   switch (m_typeDriver) {
-  case MOTEUR_L298N_4: break;
-  case MOTEUR_L298N_6: break;
+  case MOTEUR_L298N_4: 
+    #ifdef AVR
+      pinMode(m_avantGauche  , OUTPUT); analogWrite(m_avantGauche, 0);
+      pinMode(m_arriereGauche, OUTPUT); analogWrite(m_arriereGauche, 0);
+      pinMode(m_arriereDroite, OUTPUT); analogWrite(m_arriereDroite, 0);
+      pinMode(m_avantDroite  , OUTPUT); analogWrite(m_avantDroite, 0);
+    #endif
+    #ifdef ARDUINO_ARCH_ESP32
+pinMode(m_avantGauche, OUTPUT); digitalWrite(m_avantGauche, LOW);
+pinMode(m_arriereGauche, OUTPUT); digitalWrite(m_arriereGauche, LOW);
+pinMode(m_arriereDroite, OUTPUT); digitalWrite(m_arriereDroite, LOW);
+pinMode(m_avantDroite, OUTPUT); digitalWrite(m_avantDroite, LOW);
+      m_attachStatus[MOTEUR_GAUCHE] = NO_ATTACH;
+      m_attachStatus[MOTEUR_DROIT] = NO_ATTACH;
+    #endif
+    break;
+  case MOTEUR_L298N_6:
+    pinMode(m_avantGauche, OUTPUT); digitalWrite(m_avantGauche, LOW);
+    pinMode(m_arriereGauche, OUTPUT); digitalWrite(m_arriereGauche, LOW);
+    pinMode(m_arriereDroite, OUTPUT); digitalWrite(m_arriereDroite, LOW);
+    pinMode(m_avantDroite, OUTPUT); digitalWrite(m_avantDroite, LOW);
+    #ifdef AVR
+      pinMode(m_enableGauche, OUTPUT); analogWrite(m_enableGauche, 0);
+      pinMode(m_enableDroite, OUTPUT); analogWrite(m_enableDroite, 0);
+    #endif
+    #ifdef ARDUINO_ARCH_ESP32
+      ledcAttach(m_enableGauche, m_frequency, m_resolution); ledcWrite(m_enableGauche, 0);
+      ledcAttach(m_enableDroite, m_frequency, m_resolution); ledcWrite(m_enableDroite, 0);
+    #endif
+
+    break;
   case MOTEUR_SERVO:
       mp_servoGauche = new Servo();
       mp_servoGauche->attach(m_pinGauche, DEFAULT_SERVO_MIN, DEFAULT_SERVO_MAX);

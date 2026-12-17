@@ -70,7 +70,7 @@ class LibPami2027
     LibLed       led;       ///< Librairie de gestion des LEDs d'un PAMI
     LibGpio      gpio;      ///< Librairie de gestion des GPIO
     LibGyroscope gyro;      ///< Librairie de gestion d'un gyroscope
-    LibMoteurS   moteur;    ///< Librairie de gestion d'un couple de moteur
+    LibMoteur    moteur;    ///< Librairie de gestion d'un couple de moteur
     LibDistance  distance;  ///< Librairie de calcul de distance
     Lib433Mhz    radio;     ///< Librairie de gestion d'un récepteur 433Mhz
     LibChrono    chrono;    ///< Librairie de gestion d'un chronometre

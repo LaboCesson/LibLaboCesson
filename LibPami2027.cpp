@@ -91,10 +91,10 @@ unsigned char nbGpioPin2027 = 3;
 LibPami2027::LibPami2027() :
   afficheur(PAMI_AFF1637_CLK,PAMI_AFF1637_DATA),
   jumper(jumpersPinListTeam2027, nbjumpersPinTeam2027, jumpersPinListNb2027, nbjumpersPinNb2027),
-  moteur(PAMI_PIN_GPIO_1, PAMI_PIN_GPIO_2,50,10,0),
+  moteur(PAMI_PIN_GPIO_1, PAMI_PIN_GPIO_2),
   gpio(gpioPinList2027,nbGpioPin2027),
   led(ledsPinListNb2027, nbLedsPin2027),
-  distance(PAMI_PIN_LECTEUR_OPTIQUE, 0),
+  distance(0,PAMI_PIN_LECTEUR_OPTIQUE),
   gyro(),
   radio(RADIO433MHZ_RECV, PAMI_433MHZ_SPEED, PAMI_433MHZ_PIN, PAMI_433MHZ_PATTERN),
   chrono()
@@ -127,6 +127,5 @@ void LibPami2027::gestion(void) {
   afficheur.gestion();
   gyro.gestion();
   chrono.gestion();
-  moteur.gestion();
 }
 

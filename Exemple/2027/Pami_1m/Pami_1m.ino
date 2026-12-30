@@ -6,9 +6,12 @@
 
 #include "LibPami2027.h"
 
+// #define DEBUG
+
 #define PERIOD_GESTION_DIRECTION  20 // Période d'évaluation de la direction en ms
 #define VITESSE_NOMINALE          50
-#define CORRECTION_VITESSE        15 // Valeur d'augmentation de la vitesse pour correction trajectoire
+#define CORRECTION_VITESSE_FORTE  15 // Valeur d'augmentation de la vitesse pour correction trajectoire
+#define CORRECTION_VITESSE_FAIBLE 15 // Valeur d'augmentation de la vitesse pour correction trajectoire
 
 #define DISTANCE_A_PARCOURIR 1000 // 1000 mm = 1m
 
@@ -41,6 +44,7 @@ void loop(){
     case 1:
       gestionRun();
       distance = pami.distance.getDistance();
+      // Serial.println(distance);
       if(distance >= DISTANCE_A_PARCOURIR) {
         pami.moteur.moteurs(0);
         etape = 2;
@@ -65,23 +69,28 @@ void gestionRun() {
 
   if( abs(anglePami) > 3 ) {
     if( anglePami > 0 ) {
-      vitesseGauche += CORRECTION_VITESSE;
+      vitesseGauche += CORRECTION_VITESSE_FORTE;
     }
     if( anglePami < 0 ) {
-      vitesseDroite += CORRECTION_VITESSE;
+      vitesseDroite += CORRECTION_VITESSE_FORTE;
     }
 
   } else {
     if( anglePami > 0 ) {
-      vitesseGauche += CORRECTION_VITESSE;
+      vitesseGauche += CORRECTION_VITESSE_FAIBLE;
     }
     if( anglePami < 0 ) {
-      vitesseDroite += CORRECTION_VITESSE;
+      vitesseDroite += CORRECTION_VITESSE_FAIBLE;
     }
   }
 
   pami.moteur.moteurGauche(vitesseGauche);
   pami.moteur.moteurDroit(vitesseDroite);
+
+  #ifdef DEBUG
+    Serial.print("angle=");Serial.println(anglePami);
+    Serial.print("Vitesse=");Serial.print(vitesseGauche);Serial.print("/");Serial.println(vitesseDroite);
+  #endif
 }
 
 
